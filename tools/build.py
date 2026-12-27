@@ -63,7 +63,7 @@ function renderSug(){{
   sug.innerHTML='';cands.forEach((c,i)=>{{const d=document.createElement('div');if(i===selIdx)d.className='on';d.innerHTML='<span></span><small>'+(i<9?i+1:'')+'</small>';d.firstChild.textContent=c;d.onmousedown=ev=>{{ev.preventDefault();commit(i)}};sug.appendChild(d)}});
   sug.style.display='block';
 }}
-function wordAtCaret(){{const p=src.selectionStart;const m=/[A-Za-z]+$/.exec(src.value.slice(0,p));return m?m[0]:''}}
+function wordAtCaret(){{const p=src.selectionStart;const m=/[A-Za-z]+$|[0-9]+$/.exec(src.value.slice(0,p));return m?m[0]:''}}
 function commit(i,extra){{
   const w=curWord,p=src.selectionStart,c=cands[i]||cands[0];if(!w||!c)return closeSug();
   const before=src.value.slice(0,p-w.length),after=src.value.slice(p);
@@ -72,7 +72,9 @@ function commit(i,extra){{
 async function refreshSug(){{
   if(!roman.checked){{closeSug();return}}
   const w=wordAtCaret();if(!w){{closeSug();return}}
-  curWord=w;const id=++reqId;cands=TRANSLIT.suggest(w);selIdx=0;renderSug();
+  curWord=w;const id=++reqId;
+  if(/^[0-9]+$/.test(w)){{cands=[w.replace(/[0-9]/g,d=>'૦૧૨૩૪૫૬૭૮૯'[+d]),w];selIdx=0;renderSug();return}}
+  cands=TRANSLIT.suggest(w);selIdx=0;renderSug();
   if(gapi.checked){{
     try{{
       const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);
@@ -88,11 +90,7 @@ src.addEventListener('input',refreshSug);
 src.addEventListener('click',closeSug);src.addEventListener('blur',()=>setTimeout(closeSug,150));
 roman.addEventListener('change',closeSug);
 src.addEventListener('keydown',ev=>{{
-  if(roman.checked&&/^[0-9]$/.test(ev.key)&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){{
-    ev.preventDefault();const g='૦૧૨૩૪૫૬૭૮૯'[+ev.key];
-    if(sug.style.display==='block'){{commit(selIdx,g);return}}
-    const a=src.selectionStart,b=src.selectionEnd;src.setRangeText(g,a,b,'end');run();return;
-  }}
+  if(roman.checked&&/^[0-9]$/.test(ev.key)&&sug.style.display==='block'&&/[A-Za-z]/.test(curWord)){{commit(selIdx,'')}}
   if(sug.style.display!=='block')return;
   if(ev.key==='ArrowDown'){{selIdx=(selIdx+1)%cands.length;renderSug();ev.preventDefault()}}
   else if(ev.key==='ArrowUp'){{selIdx=(selIdx-1+cands.length)%cands.length;renderSug();ev.preventDefault()}}
