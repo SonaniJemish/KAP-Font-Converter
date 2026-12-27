@@ -88,6 +88,11 @@ src.addEventListener('input',refreshSug);
 src.addEventListener('click',closeSug);src.addEventListener('blur',()=>setTimeout(closeSug,150));
 roman.addEventListener('change',closeSug);
 src.addEventListener('keydown',ev=>{{
+  if(roman.checked&&/^[0-9]$/.test(ev.key)&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){{
+    ev.preventDefault();const g='૦૧૨૩૪૫૬૭૮૯'[+ev.key];
+    if(sug.style.display==='block'){{commit(selIdx,g);return}}
+    const a=src.selectionStart,b=src.selectionEnd;src.setRangeText(g,a,b,'end');run();return;
+  }}
   if(sug.style.display!=='block')return;
   if(ev.key==='ArrowDown'){{selIdx=(selIdx+1)%cands.length;renderSug();ev.preventDefault()}}
   else if(ev.key==='ArrowUp'){{selIdx=(selIdx-1+cands.length)%cands.length;renderSug();ev.preventDefault()}}
