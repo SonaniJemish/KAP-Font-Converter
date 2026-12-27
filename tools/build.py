@@ -73,7 +73,7 @@ async function refreshSug(){{
   if(!roman.checked){{closeSug();return}}
   const w=wordAtCaret();if(!w){{closeSug();return}}
   curWord=w;const id=++reqId;
-  if(/^[0-9]+$/.test(w)){{cands=[w.replace(/[0-9]/g,d=>'૦૧૨૩૪૫૬૭૮૯'[+d]),w];selIdx=0;renderSug();return}}
+  if(/^[0-9]+$/.test(w)){{cands=[w,w.replace(/[0-9]/g,d=>'૦૧૨૩૪૫૬૭૮૯'[+d])];selIdx=0;renderSug();return}}
   cands=TRANSLIT.suggest(w);selIdx=0;renderSug();
   if(gapi.checked){{
     try{{
