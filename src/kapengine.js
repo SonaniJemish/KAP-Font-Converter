@@ -130,6 +130,12 @@
       if (D.CV[key]) { g[0] = D.CV[key]; signs.splice(signs.indexOf(key.slice(-1)), 1); }
     }
 
+    // compact precomposed forms: જા (2022), જી (5F)
+    if (list.length === 1 && list[0] === '\u0A9C' && g.length === 1 && g[0] === 0x48) {
+      const k = signs.indexOf('\u0ABE'), l = signs.indexOf('\u0AC0');
+      if (k >= 0) { g[0] = 0x2022; signs.splice(k, 1); }
+      else if (l >= 0) { g[0] = 0x5F; signs.splice(l, 1); }
+    }
     for (const s of signs) {
       switch (s) {
         case '\u0ABF': // i
