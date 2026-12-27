@@ -8,6 +8,7 @@ Live site: enable GitHub Pages (Settings → Pages → Deploy from branch → `m
 - `index.html` – the converter page
 - `src/kapdata.js` – glyph mapping tables derived from the KAP fonts
 - `src/kapengine.js` – syllable parser / converter
+- `src/translit.js` – Roman (Hinglish) → Gujarati Unicode typing suggestions (plus optional Google Input Tools suggestions)
 - `src/geom*.json` – per-font glyph geometry (used to choose mark variants)
 - `tools/build.py` – rebuilds `index.html` (put the KAP `.ttf` files in `fonts/`, run from repo root: `python3 tools/build.py`)
 

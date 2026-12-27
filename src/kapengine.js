@@ -48,6 +48,7 @@
       const ch = chars[i];
       if (isCons(ch)) { const r = syllable(chars, i); out += r.s; i = r.i; continue; }
       if (D.VOWEL[ch]) { const r = vowelSyl(chars, i); out += r.s; i = r.i; continue; }
+      if (/[0-9]/.test(ch)) { out += K(D.DIGIT['૦૧૨૩૪૫૬૭૮૯'[+ch]]); i++; continue; }
       if (D.DIGIT[ch] !== undefined) { out += K(D.DIGIT[ch]); i++; continue; }
       if (D.PUNCT[ch] !== undefined) { out += D.PUNCT[ch].map(K).join(''); i++; continue; }
       if (ch === ZWNJ) { i++; continue; }
