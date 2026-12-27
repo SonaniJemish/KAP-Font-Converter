@@ -14,3 +14,6 @@ Live site: enable GitHub Pages (Settings → Pages → Deploy from branch → `m
 
 ## Notes
 Rare conjuncts without a known ligature glyph (e.g. ક્ત, દ્ય) are built from half-form + virama mark. Tested on KAP043/053/127/129.
+
+## Windows live typing
+`windows-app/` – CorelDRAW etc. me seedha Roman typing → KAP text (Python app). Dekho `windows-app/README.md`.
