@@ -25,3 +25,7 @@ Space dabane par **KAP encoding wala text** us program me type ho jata hai. Prog
 - Typing paste (Ctrl+V) ke through hoti hai, isliye clipboard ka text thoda der ke liye badalta hai (turant restore ho jata hai).
 - Google suggestions ke liye internet chahiye; band ho to apna offline engine chalta hai.
 - Antivirus kabhi keyboard hook wale scripts par warning de sakta hai; code open hai, `kapime/` folder me.
+
+
+## Changing the on/off hotkey
+If Ctrl+Alt+K clashes with a shortcut in your program, start the app with another key: `python app.py --hotkey ctrl+alt+j` (or edit `run.bat`).

@@ -57,3 +57,7 @@ It may not work in: programs running as Administrator (unless this app is too), 
 - **Clipboard:** typing works via paste, so the clipboard is used briefly and then restored.
 - **Antivirus warning:** keyboard-hook scripts are sometimes flagged. The code is open (`kapime/` folder).
 - **Popup in the wrong place:** it follows the text cursor if the program has one, otherwise the mouse pointer.
+
+
+## Changing the on/off hotkey
+If Ctrl+Alt+K clashes with a shortcut in your program, start the app with another key: `python app.py --hotkey ctrl+alt+j` (or edit `run.bat`).

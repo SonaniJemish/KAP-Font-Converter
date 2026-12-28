@@ -62,6 +62,7 @@ def caps_on():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-google", action="store_true")
+    ap.add_argument("--hotkey", default="ctrl+alt+k", help="on/off hotkey, e.g. ctrl+alt+j or f8")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -88,7 +89,7 @@ def main():
     ggl_var = tk.BooleanVar(value=not args.no_google)
 
     def refresh_status():
-        status.set(("ON  - type Roman letters (Ctrl+Alt+K = off)" if ctl.session.enabled else "OFF (Ctrl+Alt+K = on)"))
+        status.set(("ON  - type Roman letters (%s = off)" % args.hotkey if ctl.session.enabled else "OFF (%s = on)" % args.hotkey))
         on_var.set(ctl.session.enabled)
     refresh_status()
 
@@ -136,7 +137,7 @@ def main():
         refresh_status()
         root.after(40, tick)
 
-    keyboard.add_hotkey("ctrl+alt+k", lambda: ctl.toggle())
+    keyboard.add_hotkey(args.hotkey, lambda: ctl.toggle(), suppress=True)
     keyboard.hook(lambda e: ctl.on_event(e.event_type, e.name, e.scan_code), suppress=True)
     root.protocol("WM_DELETE_WINDOW", lambda: (keyboard.unhook_all(), root.destroy()))
     tick()
