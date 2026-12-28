@@ -21,17 +21,17 @@ en: {
  cta_t:'Type directly in CorelDRAW', cta_p:'The Windows app converts what you type into KAP text in any program.', cta_b:'Download Windows app',
  foot:'Independent tool. Not affiliated with Kap Multimedia.',
  /* keys page */
- k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Which English letters give which Gujarati letter. This works in the converter and in the Windows app.',
+ k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Which English keys to press to get each Gujarati letter. This works in the converter and in the Windows app.',
  k_rules:'Basic rules',
  r1:'Type the sound, then press Space to accept the first suggestion.',
  r2:'Capital letters give hard sounds: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'Two consonants without a vowel between them make a conjunct: <code>prem</code> → પ્રેમ.',
- r4:'<code>n</code> or <code>m</code> before a consonant becomes ં (કં): <code>hindi</code> → હિંદી.',
- r5:'A word ending in <code>a</code> or <code>i</code> gets a long ા or ી (કા, કી): <code>gujarati</code> → ગુજરાતી. Elsewhere type <code>aa</code>, <code>ee</code>, <code>oo</code> yourself.',
+ r4:'<code>n</code> or <code>m</code> before a consonant adds a dot on top (કં): <code>hindi</code> → હિંદી.',
+ r5:'A word ending in <code>a</code> or <code>i</code> gets a long vowel sign (કા, કી): <code>gujarati</code> → ગુજરાતી. Elsewhere type <code>aa</code>, <code>ee</code>, <code>oo</code> yourself.',
  r6:'If the first suggestion is wrong, press ↓ to see more.',
  k_vow:'Vowels', k_vow_p:'The last column shows the vowel sign on ક.',
  k_con:'Consonants', k_conj:'Conjuncts', k_conj_p:'Common joined letters.', k_sign:'Signs and numbers',
- c_type:'Type', c_let:'Letter', c_with:'With ક', c_ex:'Example',
+ c_type:'Keys to type', c_let:'Letter', c_with:'With ક', c_ex:'Example',
  k_sc:'Keyboard shortcuts', sc_accept:'Accept the first suggestion', sc_move:'Move between suggestions', sc_close:'Close suggestions', sc_pick:'Choose a suggestion',
  sc_click:'Click', sc_keys:'Key', sc_do:'Action',
  k_ex:'Examples', n_anu:'Anusvara (ં)', n_vis:'Visarga (ઃ)', n_dig:'Numbers 0–9', n_dig_p:'Digits become Gujarati digits. You can pick the English digit in the suggestion box.',
@@ -63,12 +63,12 @@ gu: {
  r1:'અવાજ મુજબ લખો, પછી Space દબાવીને પહેલું સૂચન લગાવો.',
  r2:'કડક અવાજ માટે મોટા અક્ષરો: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'વચ્ચે સ્વર વગરના બે વ્યંજન જોડાક્ષર બને છે: <code>prem</code> → પ્રેમ.',
- r4:'વ્યંજન પહેલાં <code>n</code> કે <code>m</code> આવે તો ં (કં) બને છે: <code>hindi</code> → હિંદી.',
- r5:'<code>a</code> કે <code>i</code> થી પૂરો થતો શબ્દ ા કે ી (કા, કી) બને છે: <code>gujarati</code> → ગુજરાતી. બીજે ક્યાંય <code>aa</code>, <code>ee</code>, <code>oo</code> જાતે લખો.',
+ r4:'વ્યંજન પહેલાં <code>n</code> કે <code>m</code> આવે તો ઉપર બિંદુ (કં) લાગે છે: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> કે <code>i</code> થી પૂરો થતો શબ્દમાં લાંબી માત્રા (કા, કી) લાગે છે: <code>gujarati</code> → ગુજરાતી. બીજે ક્યાંય <code>aa</code>, <code>ee</code>, <code>oo</code> જાતે લખો.',
  r6:'પહેલું સૂચન ખોટું હોય તો ↓ દબાવીને બીજા જુઓ.',
  k_vow:'સ્વર', k_vow_p:'છેલ્લી કૉલમમાં ક પર સ્વરચિહ્ન બતાવ્યું છે.',
  k_con:'વ્યંજન', k_conj:'જોડાક્ષર', k_conj_p:'સામાન્ય જોડાક્ષરો.', k_sign:'ચિહ્નો અને અંકો',
- c_type:'લખો', c_let:'અક્ષર', c_with:'ક સાથે', c_ex:'ઉદાહરણ',
+ c_type:'લખવાની કી', c_let:'અક્ષર', c_with:'ક સાથે', c_ex:'ઉદાહરણ',
  k_sc:'કીબોર્ડ શૉર્ટકટ', sc_accept:'પહેલું સૂચન લગાવો', sc_move:'સૂચનો વચ્ચે ખસો', sc_close:'સૂચનો બંધ કરો', sc_pick:'સૂચન પસંદ કરો',
  sc_click:'ક્લિક', sc_keys:'કી', sc_do:'કામ',
  k_ex:'ઉદાહરણો', n_anu:'અનુસ્વાર (ં)', n_vis:'વિસર્ગ (ઃ)', n_dig:'અંકો 0–9', n_dig_p:'અંકો ગુજરાતી અંકો બને છે. સૂચનમાંથી અંગ્રેજી અંક પણ પસંદ કરી શકો.',
@@ -100,12 +100,12 @@ gl: {
  r1:'Avaj mujab lakho, pachi Space dabavi ne pehlu suggestion lagavo.',
  r2:'Kadak avaj mate moda akshar: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'Vachche swar vagar na be vyanjan jodakshar bane chhe: <code>prem</code> → પ્રેમ.',
- r4:'Vyanjan pehla <code>n</code> ke <code>m</code> aave to ં (કં) bane chhe: <code>hindi</code> → હિંદી.',
- r5:'<code>a</code> ke <code>i</code> thi puro thato shabd ા ke ી (કા, કી) bane chhe: <code>gujarati</code> → ગુજરાતી. Biji jagya e <code>aa</code>, <code>ee</code>, <code>oo</code> jate lakho.',
+ r4:'Vyanjan pehla <code>n</code> ke <code>m</code> aave to upar bindu (કં) lage chhe: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> ke <code>i</code> thi puro thato shabd ma lambi matra (કા, કી) lage chhe: <code>gujarati</code> → ગુજરાતી. Biji jagya e <code>aa</code>, <code>ee</code>, <code>oo</code> jate lakho.',
  r6:'Pehlu suggestion khotu hoy to ↓ dabavi ne biji juo.',
  k_vow:'Swar', k_vow_p:'Chhelli column ma ક par swar chihna batavyu chhe.',
  k_con:'Vyanjan', k_conj:'Jodakshar', k_conj_p:'Samanya jodakshar.', k_sign:'Chihno ane anko',
- c_type:'Lakho', c_let:'Akshar', c_with:'ક sathe', c_ex:'Udaharan',
+ c_type:'Lakhvani key', c_let:'Akshar', c_with:'ક sathe', c_ex:'Udaharan',
  k_sc:'Keyboard shortcut', sc_accept:'Pehlu suggestion lagavo', sc_move:'Suggestions vachche khaso', sc_close:'Suggestions band karo', sc_pick:'Suggestion pasand karo',
  sc_click:'Click', sc_keys:'Key', sc_do:'Kam',
  k_ex:'Udaharano', n_anu:'Anuswar (ં)', n_vis:'Visarg (ઃ)', n_dig:'Anko 0–9', n_dig_p:'Anko Gujarati anko bane chhe. Suggestion ma thi English ank pan pasand kari shako.',
@@ -120,8 +120,8 @@ function applyLang() {
   document.title = t(document.body.dataset.title || 'title');
   document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = t(e.dataset.i));
   document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  const sel = document.getElementById('lang'); if (sel) sel.value = LANG;
   if (window.onLang) window.onLang();
 }
 function setLang(l) { LANG = l; try { localStorage.setItem('kap_lang', l); } catch (e) {} applyLang(); }
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+const _sel = document.getElementById('lang'); if (_sel) _sel.onchange = () => setLang(_sel.value);

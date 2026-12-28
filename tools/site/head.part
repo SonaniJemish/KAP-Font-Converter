@@ -4,5 +4,5 @@
   <a href="index.html" data-i="nav_conv" class="{{c1}}"></a>
   <a href="keys.html" data-i="nav_keys" class="{{c2}}"></a>
   <a href="index.html#app" data-i="nav_win" class="hide-m"></a></nav>
-  <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="gu">ગુજરાતી</button><button data-l="gl">Gujlish</button></div>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="gl">Gujlish</option></select>
  </div></div></header>

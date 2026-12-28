@@ -1,23 +1,23 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Key guide – KAP Converter</title>
 <style>
-:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#fff;--soft:#f9fafb;--accent:#b45309;
+:root{--ink:#2b3358;--muted:#6f7796;--line:#e3e6f5;--bg:#fbfbff;--soft:#f1f3fd;--accent:#c2603a;--pri:#c9d3fb;--pri2:#b3c0f7;--peach:#fde3d3;--mint:#e6f6ee;
 --gu:'Noto Sans Gujarati','Nirmala UI','Shruti','Lohit Gujarati',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Gujarati','Nirmala UI',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
+header{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f1f3fd,#fdf1ea)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.2px}
-.mark{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--gu)}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--pri);color:var(--ink);display:grid;place-items:center;font:600 16px/1 var(--gu)}
 .right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:7px}
 nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:8px}
 .lang button{border:0;background:#fff;padding:6px 10px;font:500 13px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;color:var(--muted);cursor:pointer}
 .lang button+button{border-left:1px solid var(--line)}
-.lang button.on{background:var(--ink);color:#fff}
+
 h1{font-size:clamp(26px,4vw,34px);letter-spacing:-.5px;line-height:1.2;margin:44px 0 8px}
 .sub{color:var(--muted);margin:0 0 28px;max-width:680px;font-size:16px}
 h2.s{font-size:18px;margin:56px 0 6px;letter-spacing:-.2px}
@@ -25,7 +25,7 @@ h2.s{font-size:18px;margin:56px 0 6px;letter-spacing:-.2px}
 code,.k{background:var(--soft);border:1px solid var(--line);padding:0 6px;border-radius:5px;font:13px ui-monospace,Consolas,monospace}
 .btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;font:500 14px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--soft)}
-.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn.dark{background:var(--pri);border-color:var(--pri2);color:var(--ink);font-weight:600}.btn.dark:hover{background:var(--pri2)}
 .btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:13px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
@@ -35,6 +35,12 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 36px;colo
 .brand span:last-child{white-space:nowrap}
 @media(max-width:640px){header .wrap{gap:8px}.lang{margin-left:0}.lang button{padding:5px 7px;font-size:12px}nav a{padding:6px 7px}.right{flex-wrap:nowrap}}
 @media(max-width:640px){header .wrap{height:auto;flex-wrap:wrap;padding:10px 16px}.right{flex-wrap:wrap;justify-content:space-between;width:100%}nav a{white-space:nowrap}}
+
+select.lang{appearance:none;border:1px solid var(--pri2);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232b3358' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:8px;padding:7px 28px 7px 12px;font:500 14px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;color:var(--ink);cursor:pointer;margin-left:8px}
+select.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+th{border-bottom-color:var(--pri2)!important}
+::selection{background:var(--pri)}
+select.lang{display:inline-block;overflow:visible}
 
 .gu{font-family:var(--gu);font-size:22px;line-height:1.3}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -57,7 +63,7 @@ ol.rules{padding-left:20px;margin:0}ol.rules li{margin:8px 0}
   <a href="index.html" data-i="nav_conv" class=""></a>
   <a href="keys.html" data-i="nav_keys" class="on"></a>
   <a href="index.html#app" data-i="nav_win" class="hide-m"></a></nav>
-  <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="gu">ગુજરાતી</button><button data-l="gl">Gujlish</button></div>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="gl">Gujlish</option></select>
  </div></div></header>
 
 <main class="wrap">
@@ -120,17 +126,17 @@ en: {
  cta_t:'Type directly in CorelDRAW', cta_p:'The Windows app converts what you type into KAP text in any program.', cta_b:'Download Windows app',
  foot:'Independent tool. Not affiliated with Kap Multimedia.',
  /* keys page */
- k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Which English letters give which Gujarati letter. This works in the converter and in the Windows app.',
+ k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Which English keys to press to get each Gujarati letter. This works in the converter and in the Windows app.',
  k_rules:'Basic rules',
  r1:'Type the sound, then press Space to accept the first suggestion.',
  r2:'Capital letters give hard sounds: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'Two consonants without a vowel between them make a conjunct: <code>prem</code> → પ્રેમ.',
- r4:'<code>n</code> or <code>m</code> before a consonant becomes ં (કં): <code>hindi</code> → હિંદી.',
- r5:'A word ending in <code>a</code> or <code>i</code> gets a long ા or ી (કા, કી): <code>gujarati</code> → ગુજરાતી. Elsewhere type <code>aa</code>, <code>ee</code>, <code>oo</code> yourself.',
+ r4:'<code>n</code> or <code>m</code> before a consonant adds a dot on top (કં): <code>hindi</code> → હિંદી.',
+ r5:'A word ending in <code>a</code> or <code>i</code> gets a long vowel sign (કા, કી): <code>gujarati</code> → ગુજરાતી. Elsewhere type <code>aa</code>, <code>ee</code>, <code>oo</code> yourself.',
  r6:'If the first suggestion is wrong, press ↓ to see more.',
  k_vow:'Vowels', k_vow_p:'The last column shows the vowel sign on ક.',
  k_con:'Consonants', k_conj:'Conjuncts', k_conj_p:'Common joined letters.', k_sign:'Signs and numbers',
- c_type:'Type', c_let:'Letter', c_with:'With ક', c_ex:'Example',
+ c_type:'Keys to type', c_let:'Letter', c_with:'With ક', c_ex:'Example',
  k_sc:'Keyboard shortcuts', sc_accept:'Accept the first suggestion', sc_move:'Move between suggestions', sc_close:'Close suggestions', sc_pick:'Choose a suggestion',
  sc_click:'Click', sc_keys:'Key', sc_do:'Action',
  k_ex:'Examples', n_anu:'Anusvara (ં)', n_vis:'Visarga (ઃ)', n_dig:'Numbers 0–9', n_dig_p:'Digits become Gujarati digits. You can pick the English digit in the suggestion box.',
@@ -162,12 +168,12 @@ gu: {
  r1:'અવાજ મુજબ લખો, પછી Space દબાવીને પહેલું સૂચન લગાવો.',
  r2:'કડક અવાજ માટે મોટા અક્ષરો: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'વચ્ચે સ્વર વગરના બે વ્યંજન જોડાક્ષર બને છે: <code>prem</code> → પ્રેમ.',
- r4:'વ્યંજન પહેલાં <code>n</code> કે <code>m</code> આવે તો ં (કં) બને છે: <code>hindi</code> → હિંદી.',
- r5:'<code>a</code> કે <code>i</code> થી પૂરો થતો શબ્દ ા કે ી (કા, કી) બને છે: <code>gujarati</code> → ગુજરાતી. બીજે ક્યાંય <code>aa</code>, <code>ee</code>, <code>oo</code> જાતે લખો.',
+ r4:'વ્યંજન પહેલાં <code>n</code> કે <code>m</code> આવે તો ઉપર બિંદુ (કં) લાગે છે: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> કે <code>i</code> થી પૂરો થતો શબ્દમાં લાંબી માત્રા (કા, કી) લાગે છે: <code>gujarati</code> → ગુજરાતી. બીજે ક્યાંય <code>aa</code>, <code>ee</code>, <code>oo</code> જાતે લખો.',
  r6:'પહેલું સૂચન ખોટું હોય તો ↓ દબાવીને બીજા જુઓ.',
  k_vow:'સ્વર', k_vow_p:'છેલ્લી કૉલમમાં ક પર સ્વરચિહ્ન બતાવ્યું છે.',
  k_con:'વ્યંજન', k_conj:'જોડાક્ષર', k_conj_p:'સામાન્ય જોડાક્ષરો.', k_sign:'ચિહ્નો અને અંકો',
- c_type:'લખો', c_let:'અક્ષર', c_with:'ક સાથે', c_ex:'ઉદાહરણ',
+ c_type:'લખવાની કી', c_let:'અક્ષર', c_with:'ક સાથે', c_ex:'ઉદાહરણ',
  k_sc:'કીબોર્ડ શૉર્ટકટ', sc_accept:'પહેલું સૂચન લગાવો', sc_move:'સૂચનો વચ્ચે ખસો', sc_close:'સૂચનો બંધ કરો', sc_pick:'સૂચન પસંદ કરો',
  sc_click:'ક્લિક', sc_keys:'કી', sc_do:'કામ',
  k_ex:'ઉદાહરણો', n_anu:'અનુસ્વાર (ં)', n_vis:'વિસર્ગ (ઃ)', n_dig:'અંકો 0–9', n_dig_p:'અંકો ગુજરાતી અંકો બને છે. સૂચનમાંથી અંગ્રેજી અંક પણ પસંદ કરી શકો.',
@@ -199,12 +205,12 @@ gl: {
  r1:'Avaj mujab lakho, pachi Space dabavi ne pehlu suggestion lagavo.',
  r2:'Kadak avaj mate moda akshar: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
  r3:'Vachche swar vagar na be vyanjan jodakshar bane chhe: <code>prem</code> → પ્રેમ.',
- r4:'Vyanjan pehla <code>n</code> ke <code>m</code> aave to ં (કં) bane chhe: <code>hindi</code> → હિંદી.',
- r5:'<code>a</code> ke <code>i</code> thi puro thato shabd ા ke ી (કા, કી) bane chhe: <code>gujarati</code> → ગુજરાતી. Biji jagya e <code>aa</code>, <code>ee</code>, <code>oo</code> jate lakho.',
+ r4:'Vyanjan pehla <code>n</code> ke <code>m</code> aave to upar bindu (કં) lage chhe: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> ke <code>i</code> thi puro thato shabd ma lambi matra (કા, કી) lage chhe: <code>gujarati</code> → ગુજરાતી. Biji jagya e <code>aa</code>, <code>ee</code>, <code>oo</code> jate lakho.',
  r6:'Pehlu suggestion khotu hoy to ↓ dabavi ne biji juo.',
  k_vow:'Swar', k_vow_p:'Chhelli column ma ક par swar chihna batavyu chhe.',
  k_con:'Vyanjan', k_conj:'Jodakshar', k_conj_p:'Samanya jodakshar.', k_sign:'Chihno ane anko',
- c_type:'Lakho', c_let:'Akshar', c_with:'ક sathe', c_ex:'Udaharan',
+ c_type:'Lakhvani key', c_let:'Akshar', c_with:'ક sathe', c_ex:'Udaharan',
  k_sc:'Keyboard shortcut', sc_accept:'Pehlu suggestion lagavo', sc_move:'Suggestions vachche khaso', sc_close:'Suggestions band karo', sc_pick:'Suggestion pasand karo',
  sc_click:'Click', sc_keys:'Key', sc_do:'Kam',
  k_ex:'Udaharano', n_anu:'Anuswar (ં)', n_vis:'Visarg (ઃ)', n_dig:'Anko 0–9', n_dig_p:'Anko Gujarati anko bane chhe. Suggestion ma thi English ank pan pasand kari shako.',
@@ -219,11 +225,11 @@ function applyLang() {
   document.title = t(document.body.dataset.title || 'title');
   document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = t(e.dataset.i));
   document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  const sel = document.getElementById('lang'); if (sel) sel.value = LANG;
   if (window.onLang) window.onLang();
 }
 function setLang(l) { LANG = l; try { localStorage.setItem('kap_lang', l); } catch (e) {} applyLang(); }
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+const _sel = document.getElementById('lang'); if (_sel) _sel.onchange = () => setLang(_sel.value);
 
 // Roman (phonetic / Hinglish-style) -> Gujarati Unicode transliteration.
 (function (root) {

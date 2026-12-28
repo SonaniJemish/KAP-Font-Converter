@@ -7,32 +7,31 @@
 .tool{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pane{position:relative;display:flex;flex-direction:column}
 .pane label.t{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.pane textarea{width:100%;height:300px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:14px;font:22px/1.7 var(--gu);color:var(--ink);background:#fff;outline:none}
-.pane textarea:focus{border-color:var(--ink)}
+.pane textarea{width:100%;height:300px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:14px;font:26px/1.7 var(--gu);color:var(--ink);background:#fff;outline:none}
+.pane textarea:focus{border-color:var(--pri2);box-shadow:0 0 0 3px var(--pri)}
 #out::placeholder{font-family:var(--gu)}
-#out{background:var(--soft);font-family:'KAP127'}
+#out{background:var(--mint);border-color:#cfeadb;font:26px/1.7 'KAP127'}
 .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px;gap:8px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;font-size:14px}
 .bar label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-.bar input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
-.bar input[type=range]{accent-color:var(--ink);width:110px}
+.bar input[type=checkbox]{accent-color:#7b8fe8;width:15px;height:15px}
 .sp{flex:1}
 #sug{display:none;position:absolute;z-index:10;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:4px;font-family:var(--gu)}
 #sug .rb{font:12px system-ui;color:var(--muted);padding:4px 8px}
 #sug .it{display:flex;justify-content:space-between;gap:20px;padding:5px 8px;border-radius:6px;font-size:20px;cursor:pointer}
-#sug .it.on,#sug .it:hover{background:var(--ink);color:#fff}
+#sug .it.on,#sug .it:hover{background:var(--pri);color:var(--ink)}
 #sug small{font:12px system-ui;opacity:.6;align-self:center}
 #sug .ft{font:11px system-ui;color:var(--muted);padding:6px 8px 3px;border-top:1px solid var(--line);margin-top:4px}
 #warn{color:var(--accent)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:14px}
-.steps .n{font:600 13px ui-monospace,Consolas,monospace;color:var(--muted)}
+.steps .n{font:600 12px ui-monospace,Consolas,monospace;color:var(--ink);background:var(--peach);padding:2px 8px;border-radius:6px}
 .steps h3{margin:4px 0 4px;font-size:16px}.steps p{margin:0;color:var(--muted)}
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
 .faq summary{cursor:pointer;font-weight:600;list-style:none}.faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:'+';float:right;color:var(--muted)}.faq details[open] summary:after{content:'–'}
 .faq p{margin:8px 0 0;color:var(--muted)}
-.cta{margin-top:56px;border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta{margin-top:56px;background:linear-gradient(120deg,#eef1ff,#fff1e8);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .cta h2{margin:0 0 4px;font-size:18px}.cta p{margin:0;color:var(--muted)}
 @media(max-width:760px){.tool{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:18px}.pane textarea{height:220px}}
 </style></head>
@@ -44,7 +43,6 @@
  <div class="bar">
   <label><input type="checkbox" id="roman" checked><span data-i="tg_roman"></span></label>
   <label><input type="checkbox" id="gapi" checked><span data-i="tg_google"></span></label>
-  <label><span data-i="size"></span> <input type="range" id="size" min="18" max="48" value="26"> <span id="sizev" style="color:var(--muted);min-width:42px"></span></label>
   <span class="sp"></span>
   <button class="btn" id="sample" data-i="sample"></button>
   <button class="btn" id="clear" data-i="clear"></button>
@@ -53,8 +51,9 @@
   <div class="pane"><label class="t"><span data-i="left"></span></label>
    <textarea id="src" spellcheck="false" data-ph="ph_src"></textarea><div id="sug"></div>
    <div class="meta"><span id="cnt-src"></span><span data-i="hint"></span></div></div>
-  <div class="pane"><label class="t"><span data-i="right"></span><button class="btn dark" id="copy" data-i="copy"></button></label>
+  <div class="pane"><label class="t"><span data-i="right"></span></label>
    <textarea id="out" spellcheck="false" readonly data-ph="ph_out"></textarea>
+   <button class="btn dark" id="copy" data-i="copy" style="margin-top:10px;width:100%;padding:11px"></button>
    <div class="meta"><span id="cnt-out"></span><span id="warn"></span></div>
    <div class="meta" style="margin-top:0"><span data-i="foot_out"></span></div></div>
  </div>
@@ -89,11 +88,11 @@
 /*TRANSLIT_JS*/
 const GEOM=/*GEOMS*/;
 const $=id=>document.getElementById(id);
-const src=$('src'),out=$('out'),sug=$('sug'),roman=$('roman'),gapi=$('gapi'),sz=$('size'),warn=$('warn'),toastEl=$('toast');
+const src=$('src'),out=$('out'),sug=$('sug'),roman=$('roman'),gapi=$('gapi'),warn=$('warn'),toastEl=$('toast');
 const GU='૦૧૨૩૪૫૬૭૮૯';
 function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),1800)}
 function run(){
-  out.style.fontSize=sz.value+'px';src.style.fontSize=Math.min(sz.value,30)+'px';$('sizev').textContent=sz.value+' px';
+  
   const s=src.value;
   try{
     out.value=KAPENGINE.convertText(s,GEOM);
@@ -165,7 +164,6 @@ $('copy').onclick=async()=>{
 };
 $('clear').onclick=()=>{src.value='';closeSug();run();src.focus()};
 $('sample').onclick=()=>{src.value='ગુજરાતી ભાષા ખૂબ સુંદર છે.\nવિદ્યાર્થી, સંસ્કૃતિ, કાર્યાલય, શ્રેષ્ઠ, ક્ષમા, જ્ઞાન, પ્રેમ.\nતા. ૦૧-૦૧-૨૦૨૬';run()};
-sz.addEventListener('input',run);
 window.onLang=()=>{run();closeSug()};
 applyLang();
 </script></body></html>
