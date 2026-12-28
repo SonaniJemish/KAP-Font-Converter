@@ -346,7 +346,7 @@ const _sel = document.getElementById('lang'); if (_sel) _sel.onchange = () => se
     VISARGA: 0x6F,
     I: [{ code: 0x6C, reach: 207 }, { code: 0x2014, reach: 392 }, { code: 0x2DC, reach: 732 }],
     I_ANU: [{ code: 0x2122, reach: 522 }],
-    REPH: 0x22, REPH_ANU: 0xA9, REPH_E: 0xA2, REPH_E_ANU: 0xA3, REPH_AI: 0xA5, REPH_AI_ANU: 0xA6,
+    REPH: 0x22, REPH_II: 0xAA, REPH_ANU: 0xA9, REPH_E: 0xA2, REPH_E_ANU: 0xA3, REPH_AI: 0xA5, REPH_AI_ANU: 0xA6,
   };
 
   // ---- precomposed consonant + ુ / ૂ ----------------------------------
@@ -421,6 +421,12 @@ const _sel = document.getElementById('lang'); if (_sel) _sel.onchange = () => se
       if (D.VOWEL[ch]) { const r = vowelSyl(chars, i); out += r.s; i = r.i; continue; }
       if (/[0-9]/.test(ch)) { out += K(D.DIGIT['૦૧૨૩૪૫૬૭૮૯'[+ch]]); i++; continue; }
       if (D.DIGIT[ch] !== undefined) { out += K(D.DIGIT[ch]); i++; continue; }
+      if (ch === '"' || ch === "'") {
+        const pv = i > 0 ? chars[i - 1] : ((opts && opts.prev) || '');
+        const open = pv === '' || /[\s(\[{<\u2018\u201C\u2013\u2014\-\/]/.test(pv);
+        const g = open ? 0xEF : 0xF0;
+        out += (ch === '"' ? [g, g] : [g]).map(K).join(''); i++; continue;
+      }
       if (D.PUNCT[ch] !== undefined) { out += D.PUNCT[ch].map(K).join(''); i++; continue; }
       if (ch === ZWNJ) { i++; continue; }
       out += ch; i++;
@@ -528,9 +534,10 @@ const _sel = document.getElementById('lang'); if (_sel) _sel.onchange = () => se
     }
     let anuDone = false;
     if (reph) {
-      const withE = has('\u0AC7'), withAI = has('\u0AC8');
+      const withE = has('\u0AC7'), withAI = has('\u0AC8'), hasII = has('\u0AC0');
       if (withE) { g.push(anu ? M.REPH_E_ANU : M.REPH_E); anuDone = anu; }
       else if (withAI) { g.push(anu ? M.REPH_AI_ANU : M.REPH_AI); anuDone = anu; }
+      else if (hasII && !anu) { g.push(M.REPH_II); }
       else { g.push(anu ? M.REPH_ANU : M.REPH); anuDone = anu; }
     }
     if (anu && !anuDone) {
@@ -707,7 +714,7 @@ src.addEventListener('keydown',ev=>{
   else if(ev.key==='Escape'){closeSug();ev.preventDefault()}
   else if(ev.key==='Tab'||ev.key==='Enter'){commit(selIdx,ev.key==='Enter'?'\n':'');ev.preventDefault()}
   else if(ev.key===' '){commit(selIdx,' ');ev.preventDefault()}
-  else if(/^[.,!?;:]$/.test(ev.key)){commit(selIdx,ev.key);ev.preventDefault()}
+  else if(/^[.,!?;:"'()\-]$/.test(ev.key)){commit(selIdx,ev.key);ev.preventDefault()}
 });
 $('copy').onclick=async()=>{
   if(!out.value){toast(t('t_empty'));return}

@@ -75,7 +75,7 @@ class _Conv:
                 bd, best = d, v
         return best["code"]
 
-    def convert(self, text):
+    def convert(self, text, prev=""):
         chars = list(unicodedata.normalize("NFC", text).replace("\u200D", ""))
         out = []
         i = 0
@@ -89,6 +89,11 @@ class _Conv:
                 out.append(K(D["DIGIT"][DIGITS[int(ch)]])); i += 1; continue
             if ch in D["DIGIT"]:
                 out.append(K(D["DIGIT"][ch])); i += 1; continue
+            if ch in ('"', "'"):
+                pv = chars[i - 1] if i > 0 else prev
+                op = pv == "" or pv.isspace() or pv in "([{<\u2018\u201C\u2013\u2014-/"
+                g = 0xEF if op else 0xF0
+                out.append("".join(K(g) for _ in range(2 if ch == '"' else 1))); i += 1; continue
             if ch in D["PUNCT"]:
                 out.append("".join(K(c) for c in D["PUNCT"][ch])); i += 1; continue
             if ch == ZWNJ:
@@ -227,6 +232,8 @@ class _Conv:
                 g.append(M["REPH_E_ANU"] if anu else M["REPH_E"]); anu_done = anu
             elif with_ai:
                 g.append(M["REPH_AI_ANU"] if anu else M["REPH_AI"]); anu_done = anu
+            elif has("\u0AC0") and not anu:
+                g.append(M["REPH_II"])
             else:
                 g.append(M["REPH_ANU"] if anu else M["REPH"]); anu_done = anu
         if anu and not anu_done:
@@ -243,5 +250,5 @@ class _Conv:
         return s, i
 
 
-def convert(text, font="kap127"):
-    return _Conv(load_geom(font)).convert(text)
+def convert(text, font="kap127", prev=""):
+    return _Conv(load_geom(font)).convert(text, prev)

@@ -178,7 +178,7 @@ src.addEventListener('keydown',ev=>{
   else if(ev.key==='Escape'){closeSug();ev.preventDefault()}
   else if(ev.key==='Tab'||ev.key==='Enter'){commit(selIdx,ev.key==='Enter'?'\n':'');ev.preventDefault()}
   else if(ev.key===' '){commit(selIdx,' ');ev.preventDefault()}
-  else if(/^[.,!?;:]$/.test(ev.key)){commit(selIdx,ev.key);ev.preventDefault()}
+  else if(/^[.,!?;:"'()\-]$/.test(ev.key)){commit(selIdx,ev.key);ev.preventDefault()}
 });
 $('copy').onclick=async()=>{
   if(!out.value){toast(t('t_empty'));return}

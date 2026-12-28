@@ -20,11 +20,15 @@ class Session:
         self.buf = ""
         self.cands = []
         self.sel = 0
+        self.last = " "           # last typed character (context for opening / closing quotes)
         self.version = 0          # bumps whenever buf changes (used to drop stale Google answers)
 
     # ---- helpers -------------------------------------------------------
     def kap(self, text):
-        return self._convert(text, self.font)
+        try:
+            return self._convert(text, self.font, self.last)
+        except TypeError:                       # custom converters without the context argument
+            return self._convert(text, self.font)
 
     def _reset(self):
         self.buf, self.cands, self.sel = "", [], 0
@@ -55,6 +59,21 @@ class Session:
 
     # ---- main entry ----------------------------------------------------
     def feed(self, name, shift=False, caps=False, mods=False):
+        res = self._feed(name, shift, caps, mods)
+        if mods:
+            self.last = " "
+        elif len(name) == 1 and name.isalnum() and name.isascii() and not (shift and name.isdigit()):
+            self.last = "a"
+        elif name in PUNCT_KEYS or (len(name) == 1 and name.isdigit() and shift):
+            self.last = US_SHIFT[name] if shift else name
+        elif name in ("shift", "left shift", "right shift", "caps lock", "ctrl", "left ctrl", "right ctrl",
+                      "alt", "left alt", "right alt", "alt gr", "left windows", "right windows", "windows"):
+            pass
+        else:
+            self.last = " "                      # space / enter / navigation: next quote opens
+        return res
+
+    def _feed(self, name, shift=False, caps=False, mods=False):
         """name: normalised key name (letters lowercase, 'space', 'enter', ...)."""
         if not self.enabled:
             return False, []

@@ -50,6 +50,12 @@
       if (D.VOWEL[ch]) { const r = vowelSyl(chars, i); out += r.s; i = r.i; continue; }
       if (/[0-9]/.test(ch)) { out += K(D.DIGIT['૦૧૨૩૪૫૬૭૮૯'[+ch]]); i++; continue; }
       if (D.DIGIT[ch] !== undefined) { out += K(D.DIGIT[ch]); i++; continue; }
+      if (ch === '"' || ch === "'") {
+        const pv = i > 0 ? chars[i - 1] : ((opts && opts.prev) || '');
+        const open = pv === '' || /[\s(\[{<\u2018\u201C\u2013\u2014\-\/]/.test(pv);
+        const g = open ? 0xEF : 0xF0;
+        out += (ch === '"' ? [g, g] : [g]).map(K).join(''); i++; continue;
+      }
       if (D.PUNCT[ch] !== undefined) { out += D.PUNCT[ch].map(K).join(''); i++; continue; }
       if (ch === ZWNJ) { i++; continue; }
       out += ch; i++;
@@ -157,9 +163,10 @@
     }
     let anuDone = false;
     if (reph) {
-      const withE = has('\u0AC7'), withAI = has('\u0AC8');
+      const withE = has('\u0AC7'), withAI = has('\u0AC8'), hasII = has('\u0AC0');
       if (withE) { g.push(anu ? M.REPH_E_ANU : M.REPH_E); anuDone = anu; }
       else if (withAI) { g.push(anu ? M.REPH_AI_ANU : M.REPH_AI); anuDone = anu; }
+      else if (hasII && !anu) { g.push(M.REPH_II); }
       else { g.push(anu ? M.REPH_ANU : M.REPH); anuDone = anu; }
     }
     if (anu && !anuDone) {

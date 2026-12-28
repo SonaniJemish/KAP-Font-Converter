@@ -58,7 +58,7 @@
     VISARGA: 0x6F,
     I: [{ code: 0x6C, reach: 207 }, { code: 0x2014, reach: 392 }, { code: 0x2DC, reach: 732 }],
     I_ANU: [{ code: 0x2122, reach: 522 }],
-    REPH: 0x22, REPH_ANU: 0xA9, REPH_E: 0xA2, REPH_E_ANU: 0xA3, REPH_AI: 0xA5, REPH_AI_ANU: 0xA6,
+    REPH: 0x22, REPH_II: 0xAA, REPH_ANU: 0xA9, REPH_E: 0xA2, REPH_E_ANU: 0xA3, REPH_AI: 0xA5, REPH_AI_ANU: 0xA6,
   };
 
   // ---- precomposed consonant + ુ / ૂ ----------------------------------
