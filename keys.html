@@ -1,80 +1,92 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Key guide – KAP Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b3358;--muted:#6f7796;--line:#e3e6f5;--bg:#fbfbff;--soft:#f1f3fd;--accent:#c2603a;--pri:#c9d3fb;--pri2:#b3c0f7;--peach:#fde3d3;--mint:#e6f6ee;
---gu:'Noto Sans Gujarati','Nirmala UI','Shruti','Lohit Gujarati',sans-serif}
+:root{--paper:#FAF7F2;--ink:#17151A;--saf:#E8590C;--saf2:#CF4E08;--safsoft:#FDEBDD;--line:#E6DFD3;--mute:#6B645A;--cream:#F2EDE4;--inkmute:#A39D93;
+--gu:'Noto Sans Gujarati','Nirmala UI','Shruti','Lohit Gujarati',sans-serif;
+--sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Gujarati','Nirmala UI',sans-serif;
+--serif:'Instrument Serif',Georgia,'Times New Roman','Noto Serif Gujarati',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Gujarati','Nirmala UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f1f3fd,#fdf1ea)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.2px}
-.mark{width:28px;height:28px;border-radius:8px;background:var(--pri);color:var(--ink);display:grid;place-items:center;font:600 16px/1 var(--gu)}
-.right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:7px}
-nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:8px}
-.lang button{border:0;background:#fff;padding:6px 10px;font:500 13px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;color:var(--muted);cursor:pointer}
-.lang button+button{border-left:1px solid var(--line)}
-
-h1{font-size:clamp(26px,4vw,34px);letter-spacing:-.5px;line-height:1.2;margin:44px 0 8px}
-.sub{color:var(--muted);margin:0 0 28px;max-width:680px;font-size:16px}
-h2.s{font-size:18px;margin:56px 0 6px;letter-spacing:-.2px}
-.lead{color:var(--muted);margin:0 0 18px}
-code,.k{background:var(--soft);border:1px solid var(--line);padding:0 6px;border-radius:5px;font:13px ui-monospace,Consolas,monospace}
-.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;font:500 14px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{background:var(--soft)}
-.btn.dark{background:var(--pri);border-color:var(--pri2);color:var(--ink);font-weight:600}.btn.dark:hover{background:var(--pri2)}
-.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:13px}
-#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 18px/1 var(--gu)}
+.right{display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);background:var(--cream);font-weight:600}
+select.lang{appearance:none;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%2317151A' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;border-radius:999px;padding:8px 32px 8px 14px;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
+select.lang:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px;font:600 14px var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--cream)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn.pri{background:var(--saf);border-color:var(--saf);color:#fff}.btn.pri:hover{background:var(--saf2)}
+.eyebrow{display:flex;align-items:center;gap:8px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--saf);margin:64px 0 18px}
+.eyebrow:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--saf)}
+h1{font:400 clamp(44px,7.2vw,76px)/1.04 var(--serif);letter-spacing:-.025em;margin:0 0 20px}
+.page-h1{margin-top:64px}
+.sub{color:var(--mute);margin:0 0 40px;max-width:640px;font-size:clamp(16px,2vw,19px);line-height:1.5}
+h2.s{font:400 clamp(30px,4vw,40px)/1.1 var(--serif);letter-spacing:-.02em;margin:96px 0 24px}
+.lead{color:var(--mute);margin:-14px 0 20px}
+code{background:var(--cream);padding:1px 7px;border-radius:6px;font:13px ui-monospace,Consolas,monospace}
+footer{margin-top:96px;padding:0 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:92vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){nav a.hide-m{display:none}.wrap{padding:0 16px}}
+::selection{background:var(--safsoft)}
+@media(max-width:820px){nav a.hide-m{display:none}}
+@media(max-width:700px){.btn.hide-m{display:none}}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ header .wrap{height:auto;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+ .right{width:100%;justify-content:space-between}
+ nav a{padding:7px 10px}.brand{font-size:16px}
+ .eyebrow{margin-top:40px}.page-h1{margin-top:40px}
+ h2.s{margin-top:64px}footer{margin-top:64px}
+}
 
-.brand span:last-child{white-space:nowrap}
-@media(max-width:640px){header .wrap{gap:8px}.lang{margin-left:0}.lang button{padding:5px 7px;font-size:12px}nav a{padding:6px 7px}.right{flex-wrap:nowrap}}
-@media(max-width:640px){header .wrap{height:auto;flex-wrap:wrap;padding:10px 16px}.right{flex-wrap:wrap;justify-content:space-between;width:100%}nav a{white-space:nowrap}}
-
-select.lang{appearance:none;border:1px solid var(--pri2);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232b3358' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:8px;padding:7px 28px 7px 12px;font:500 14px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;color:var(--ink);cursor:pointer;margin-left:8px}
-select.lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-th{border-bottom-color:var(--pri2)!important}
-::selection{background:var(--pri)}
-select.lang{display:inline-block;overflow:visible}
-
-.gu{font-family:var(--gu);font-size:22px;line-height:1.3}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--ink)}
-td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.k{font:14px ui-monospace,Consolas,monospace}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 28px}
-.cell{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}
-.cell b{font:500 14px ui-monospace,Consolas,monospace}
-.cell span{font-family:var(--gu);font-size:22px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-ol.rules{padding-left:20px;margin:0}ol.rules li{margin:8px 0}
-.num{align-self:start}.num td:first-child{width:40%}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.gu{font-family:var(--gu);font-size:24px;line-height:1.3}
+.tw{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:12px 24px;background:var(--cream)}
+td{padding:10px 24px;border-top:1px solid var(--line);vertical-align:middle}
+td.k{font:500 15px var(--sans)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.cell{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px}
+.cell b{font:500 13px var(--sans);color:var(--saf)}
+.cell span{font-family:var(--gu);font-size:30px;line-height:1.4}
+#conj .cell{background:var(--safsoft);border-color:#f7d6bf}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+ol.rules{list-style:none;counter-reset:r;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+ol.rules li{counter-increment:r;position:relative;padding:16px 24px 16px 76px;border-top:1px solid var(--line)}
+ol.rules li:first-child{border-top:0}
+ol.rules li:before{content:counter(r,decimal-leading-zero);position:absolute;left:24px;top:13px;font:400 22px var(--serif);color:var(--saf)}
+.nt{overflow-x:auto}
+@media(max-width:760px){.two{grid-template-columns:1fr}th,td{padding:10px 14px}ol.rules li{padding:14px 16px 14px 56px}ol.rules li:before{left:16px}.grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.cell span{font-size:26px}.vowt{min-width:520px}}
 </style></head>
 <body data-title="k_title">
 <header><div class="wrap">
  <a class="brand" href="index.html"><span class="mark">ક</span><span>KAP Converter</span></a>
  <div class="right"><nav>
   <a href="index.html" data-i="nav_conv" class=""></a>
-  <a href="keys.html" data-i="nav_keys" class="on"></a>
-  <a href="index.html#app" data-i="nav_win" class="hide-m"></a></nav>
+  <a href="keys.html" data-i="nav_keys" class="on"></a></nav>
   <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="gl">Gujlish</option></select>
+  <a class="btn dark hide-m" href="index.html#app" data-i="nav_win"></a>
  </div></div></header>
 
 <main class="wrap">
- <h1 data-i="k_h1"></h1>
+ <h1 class="page-h1" data-i="k_h1"></h1>
  <p class="sub" data-i="k_sub"></p>
 
  <h2 class="s" data-i="k_rules"></h2>
  <ol class="rules"><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li><li data-i="r4"></li><li data-i="r5"></li><li data-i="r6"></li></ol>
 
  <h2 class="s" data-i="k_vow"></h2><p class="lead" data-i="k_vow_p"></p>
- <table id="vow"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th><th data-i="c_with"></th><th data-i="c_ex"></th></tr></thead><tbody></tbody></table>
+ <div class="tw nt"><table id="vow" class="vowt"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th><th data-i="c_with"></th><th data-i="c_ex"></th></tr></thead><tbody></tbody></table></div>
 
  <h2 class="s" data-i="k_con"></h2>
  <div class="grid" id="con"></div>
@@ -84,29 +96,29 @@ ol.rules{padding-left:20px;margin:0}ol.rules li{margin:8px 0}
 
  <h2 class="s" data-i="k_sign"></h2>
  <div class="two">
-  <table class="num"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody id="signs"></tbody></table>
+  <div class="tw"><table class="num"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody id="signs"></tbody></table></div>
   <div><div class="grid" id="dig" style="grid-template-columns:repeat(2,1fr)"></div>
-   <p class="lead" style="margin-top:12px" data-i="n_dig_p"></p>
+   <p class="lead" style="margin-top:16px" data-i="n_dig_p"></p>
    <p class="lead" data-i="n_punct_p"></p></div>
  </div>
 
  <h2 class="s" data-i="k_ex"></h2>
- <table id="ex"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody></tbody></table>
+ <div class="tw"><table id="ex"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody></tbody></table></div>
 
  <h2 class="s" data-i="k_sc"></h2>
- <table><thead><tr><th data-i="sc_keys"></th><th data-i="sc_do"></th></tr></thead><tbody>
+ <div class="tw"><table><thead><tr><th data-i="sc_keys"></th><th data-i="sc_do"></th></tr></thead><tbody>
   <tr><td class="k">Space / Enter / Tab</td><td data-i="sc_accept"></td></tr>
   <tr><td class="k">↑ ↓</td><td data-i="sc_move"></td></tr>
   <tr><td class="k">1 – 9</td><td data-i="sc_pick"></td></tr>
   <tr><td class="k">Esc</td><td data-i="sc_close"></td></tr>
- </tbody></table>
+ </tbody></table></div>
 </main>
-<footer><div class="wrap" data-i="foot"></div></footer>
+<footer><div class="wrap"><span data-i="foot"></span></div></footer>
 <script>
 const I18N = {
 en: {
  title:'KAP Converter – Gujarati to KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
- h1:'Gujarati to KAP font converter',
+ eyebrow:'Free · Runs in your browser', h1:'Gujarati to KAP,<br>in one paste.',
  sub:'Type in Gujarati or English letters. Copy the KAP text and paste it into CorelDRAW, PageMaker or Photoshop.',
  tg_roman:'Type with English letters', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear',
  left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy', hint:'Space or Enter picks the first suggestion',
@@ -144,7 +156,7 @@ en: {
 },
 gu: {
  title:'KAP કન્વર્ટર – ગુજરાતીથી KAP ફોન્ટ', nav_conv:'કન્વર્ટર', nav_keys:'કી ગાઇડ', nav_win:'વિન્ડોઝ એપ',
- h1:'ગુજરાતીથી KAP ફોન્ટ કન્વર્ટર',
+ eyebrow:'મફત · તમારા બ્રાઉઝરમાં ચાલે છે', h1:'ગુજરાતીથી KAP,<br>એક જ પેસ્ટમાં.',
  sub:'ગુજરાતી અથવા અંગ્રેજી અક્ષરોમાં લખો. KAP ટેક્સ્ટ કૉપિ કરીને CorelDRAW, PageMaker કે Photoshop માં પેસ્ટ કરો.',
  tg_roman:'અંગ્રેજી અક્ષરોથી લખો', tg_google:'Google સૂચનો', size:'સાઇઝ', sample:'નમૂનો', clear:'સાફ કરો',
  left:'ગુજરાતી (Unicode)', right:'KAP આઉટપુટ', copy:'કૉપિ', hint:'Space કે Enter દબાવતાં પહેલું સૂચન લાગશે',
@@ -181,7 +193,7 @@ gu: {
 },
 gl: {
  title:'KAP Converter – Gujarati thi KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
- h1:'Gujarati thi KAP font converter',
+ eyebrow:'Free · Tamara browser ma chale chhe', h1:'Gujarati thi KAP,<br>ek j paste ma.',
  sub:'Gujarati athva English akshar ma lakho. KAP text copy kari ne CorelDRAW, PageMaker ke Photoshop ma paste karo.',
  tg_roman:'English akshar thi lakho', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear karo',
  left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy karo', hint:'Space ke Enter dabavo to pehlu suggestion lagshe',

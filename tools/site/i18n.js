@@ -1,7 +1,7 @@
 const I18N = {
 en: {
  title:'KAP Converter – Gujarati to KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
- h1:'Gujarati to KAP font converter',
+ eyebrow:'Free · Runs in your browser', h1:'Gujarati to KAP,<br>in one paste.',
  sub:'Type in Gujarati or English letters. Copy the KAP text and paste it into CorelDRAW, PageMaker or Photoshop.',
  tg_roman:'Type with English letters', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear',
  left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy', hint:'Space or Enter picks the first suggestion',
@@ -39,7 +39,7 @@ en: {
 },
 gu: {
  title:'KAP કન્વર્ટર – ગુજરાતીથી KAP ફોન્ટ', nav_conv:'કન્વર્ટર', nav_keys:'કી ગાઇડ', nav_win:'વિન્ડોઝ એપ',
- h1:'ગુજરાતીથી KAP ફોન્ટ કન્વર્ટર',
+ eyebrow:'મફત · તમારા બ્રાઉઝરમાં ચાલે છે', h1:'ગુજરાતીથી KAP,<br>એક જ પેસ્ટમાં.',
  sub:'ગુજરાતી અથવા અંગ્રેજી અક્ષરોમાં લખો. KAP ટેક્સ્ટ કૉપિ કરીને CorelDRAW, PageMaker કે Photoshop માં પેસ્ટ કરો.',
  tg_roman:'અંગ્રેજી અક્ષરોથી લખો', tg_google:'Google સૂચનો', size:'સાઇઝ', sample:'નમૂનો', clear:'સાફ કરો',
  left:'ગુજરાતી (Unicode)', right:'KAP આઉટપુટ', copy:'કૉપિ', hint:'Space કે Enter દબાવતાં પહેલું સૂચન લાગશે',
@@ -76,7 +76,7 @@ gu: {
 },
 gl: {
  title:'KAP Converter – Gujarati thi KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
- h1:'Gujarati thi KAP font converter',
+ eyebrow:'Free · Tamara browser ma chale chhe', h1:'Gujarati thi KAP,<br>ek j paste ma.',
  sub:'Gujarati athva English akshar ma lakho. KAP text copy kari ne CorelDRAW, PageMaker ke Photoshop ma paste karo.',
  tg_roman:'English akshar thi lakho', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear karo',
  left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy karo', hint:'Space ke Enter dabavo to pehlu suggestion lagshe',

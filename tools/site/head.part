@@ -2,7 +2,7 @@
  <a class="brand" href="index.html"><span class="mark">ક</span><span>KAP Converter</span></a>
  <div class="right"><nav>
   <a href="index.html" data-i="nav_conv" class="{{c1}}"></a>
-  <a href="keys.html" data-i="nav_keys" class="{{c2}}"></a>
-  <a href="index.html#app" data-i="nav_win" class="hide-m"></a></nav>
+  <a href="keys.html" data-i="nav_keys" class="{{c2}}"></a></nav>
   <select class="lang" id="lang" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="gl">Gujlish</option></select>
+  <a class="btn dark hide-m" href="index.html#app" data-i="nav_win"></a>
  </div></div></header>
