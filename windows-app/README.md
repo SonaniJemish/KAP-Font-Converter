@@ -1,5 +1,7 @@
 # KAP Live Typing (Windows)
 
+(English guide: see HOW_TO_USE.md)
+
 CorelDRAW (ya kisi bhi program) me seedha type karo: Roman letters me `kem cho` likho, popup me Gujarati suggestion aata hai,
 Space dabane par **KAP encoding wala text** us program me type ho jata hai. Program me koi KAP font select hona chahiye.
 
