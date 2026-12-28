@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key guide – KAP Converter</title>
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#fff;--soft:#f9fafb;--accent:#b45309;
+--gu:'Noto Sans Gujarati','Nirmala UI','Shruti','Lohit Gujarati',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Gujarati','Nirmala UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.2px}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--gu)}
+.right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:7px}
+nav a:hover,nav a.on{color:var(--ink);background:var(--soft)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-left:8px}
+.lang button{border:0;background:#fff;padding:6px 10px;font:500 13px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;color:var(--muted);cursor:pointer}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button.on{background:var(--ink);color:#fff}
+h1{font-size:clamp(26px,4vw,34px);letter-spacing:-.5px;line-height:1.2;margin:44px 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:680px;font-size:16px}
+h2.s{font-size:18px;margin:56px 0 6px;letter-spacing:-.2px}
+.lead{color:var(--muted);margin:0 0 18px}
+code,.k{background:var(--soft);border:1px solid var(--line);padding:0 6px;border-radius:5px;font:13px ui-monospace,Consolas,monospace}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;font:500 14px system-ui,'Noto Sans Gujarati','Nirmala UI',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--soft)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#000}
+.btn:focus-visible,.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:13px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){nav a.hide-m{display:none}.wrap{padding:0 16px}}
+
+.brand span:last-child{white-space:nowrap}
+@media(max-width:640px){header .wrap{gap:8px}.lang{margin-left:0}.lang button{padding:5px 7px;font-size:12px}nav a{padding:6px 7px}.right{flex-wrap:nowrap}}
+@media(max-width:640px){header .wrap{height:auto;flex-wrap:wrap;padding:10px 16px}.right{flex-wrap:wrap;justify-content:space-between;width:100%}nav a{white-space:nowrap}}
+
+.gu{font-family:var(--gu);font-size:22px;line-height:1.3}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--ink)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.k{font:14px ui-monospace,Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 28px}
+.cell{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}
+.cell b{font:500 14px ui-monospace,Consolas,monospace}
+.cell span{font-family:var(--gu);font-size:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ol.rules{padding-left:20px;margin:0}ol.rules li{margin:8px 0}
+.num{align-self:start}.num td:first-child{width:40%}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style></head>
+<body data-title="k_title">
+<header><div class="wrap">
+ <a class="brand" href="index.html"><span class="mark">ક</span><span>KAP Converter</span></a>
+ <div class="right"><nav>
+  <a href="index.html" data-i="nav_conv" class=""></a>
+  <a href="keys.html" data-i="nav_keys" class="on"></a>
+  <a href="index.html#app" data-i="nav_win" class="hide-m"></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="gu">ગુજરાતી</button><button data-l="gl">Gujlish</button></div>
+ </div></div></header>
+
+<main class="wrap">
+ <h1 data-i="k_h1"></h1>
+ <p class="sub" data-i="k_sub"></p>
+
+ <h2 class="s" data-i="k_rules"></h2>
+ <ol class="rules"><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li><li data-i="r4"></li><li data-i="r5"></li><li data-i="r6"></li></ol>
+
+ <h2 class="s" data-i="k_vow"></h2><p class="lead" data-i="k_vow_p"></p>
+ <table id="vow"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th><th data-i="c_with"></th><th data-i="c_ex"></th></tr></thead><tbody></tbody></table>
+
+ <h2 class="s" data-i="k_con"></h2>
+ <div class="grid" id="con"></div>
+
+ <h2 class="s" data-i="k_conj"></h2><p class="lead" data-i="k_conj_p"></p>
+ <div class="grid" id="conj"></div>
+
+ <h2 class="s" data-i="k_sign"></h2>
+ <div class="two">
+  <table class="num"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody id="signs"></tbody></table>
+  <div><div class="grid" id="dig" style="grid-template-columns:repeat(2,1fr)"></div>
+   <p class="lead" style="margin-top:12px" data-i="n_dig_p"></p>
+   <p class="lead" data-i="n_punct_p"></p></div>
+ </div>
+
+ <h2 class="s" data-i="k_ex"></h2>
+ <table id="ex"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody></tbody></table>
+
+ <h2 class="s" data-i="k_sc"></h2>
+ <table><thead><tr><th data-i="sc_keys"></th><th data-i="sc_do"></th></tr></thead><tbody>
+  <tr><td class="k">Space / Enter / Tab</td><td data-i="sc_accept"></td></tr>
+  <tr><td class="k">↑ ↓</td><td data-i="sc_move"></td></tr>
+  <tr><td class="k">1 – 9</td><td data-i="sc_pick"></td></tr>
+  <tr><td class="k">Esc</td><td data-i="sc_close"></td></tr>
+ </tbody></table>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<script>
+const I18N = {
+en: {
+ title:'KAP Converter – Gujarati to KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
+ h1:'Gujarati to KAP font converter',
+ sub:'Type in Gujarati or English letters. Copy the KAP text and paste it into CorelDRAW, PageMaker or Photoshop.',
+ tg_roman:'Type with English letters', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear',
+ left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy', hint:'Space or Enter picks the first suggestion',
+ ph_src:'Type here. Example: kem cho', ph_out:'KAP text appears here', chars:'{n} characters',
+ foot_out:'Preview in KAP127. Apply any KAP font after pasting.', passed:'Not converted: ',
+ t_copied:'Copied. Paste it and choose a KAP font.', t_empty:'Nothing to copy', sug_ft:'↑↓ choose · Space/Enter accept · Esc close',
+ how:'How to use',
+ s1t:'Type', s1:'Type in Gujarati, or in English letters such as <code>gujarati</code>, and pick a suggestion.',
+ s2t:'Copy', s2:'Press Copy. The KAP text is on the right.',
+ s3t:'Paste and set font', s3:'Paste into your design software and apply a KAP font. Without it, the text looks like English letters.',
+ more:'See the full key guide →',
+ faq:'Questions',
+ q1:'Why does the output look like English letters?', a1:'KAP is an old font system. Gujarati letters sit on English key codes, so they show as Gujarati only in a KAP font.',
+ q2:'Do I need to pick a KAP font here?', a2:'No. All KAP fonts use the same codes. One conversion works for all of them.',
+ q3:'Is my text saved?', a3:'No. Conversion runs in your browser. If Google suggestions are on, only the English word you type is sent to Google. Turn it off to stay offline.',
+ q4:'Can I type directly in CorelDRAW?', a4:'Yes. Use the Windows app. It turns English-letter typing into KAP text in any program.',
+ cta_t:'Type directly in CorelDRAW', cta_p:'The Windows app converts what you type into KAP text in any program.', cta_b:'Download Windows app',
+ foot:'Independent tool. Not affiliated with Kap Multimedia.',
+ /* keys page */
+ k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Which English letters give which Gujarati letter. This works in the converter and in the Windows app.',
+ k_rules:'Basic rules',
+ r1:'Type the sound, then press Space to accept the first suggestion.',
+ r2:'Capital letters give hard sounds: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
+ r3:'Two consonants without a vowel between them make a conjunct: <code>prem</code> → પ્રેમ.',
+ r4:'<code>n</code> or <code>m</code> before a consonant becomes ં (કં): <code>hindi</code> → હિંદી.',
+ r5:'A word ending in <code>a</code> or <code>i</code> gets a long ા or ી (કા, કી): <code>gujarati</code> → ગુજરાતી. Elsewhere type <code>aa</code>, <code>ee</code>, <code>oo</code> yourself.',
+ r6:'If the first suggestion is wrong, press ↓ to see more.',
+ k_vow:'Vowels', k_vow_p:'The last column shows the vowel sign on ક.',
+ k_con:'Consonants', k_conj:'Conjuncts', k_conj_p:'Common joined letters.', k_sign:'Signs and numbers',
+ c_type:'Type', c_let:'Letter', c_with:'With ક', c_ex:'Example',
+ k_sc:'Keyboard shortcuts', sc_accept:'Accept the first suggestion', sc_move:'Move between suggestions', sc_close:'Close suggestions', sc_pick:'Choose a suggestion',
+ sc_click:'Click', sc_keys:'Key', sc_do:'Action',
+ k_ex:'Examples', n_anu:'Anusvara (ં)', n_vis:'Visarga (ઃ)', n_dig:'Numbers 0–9', n_dig_p:'Digits become Gujarati digits. You can pick the English digit in the suggestion box.',
+ n_punct:'Punctuation', n_punct_p:'. , ? ! ( ) - work as usual. KAP has its own glyphs for them, and the converter handles it.'
+},
+gu: {
+ title:'KAP કન્વર્ટર – ગુજરાતીથી KAP ફોન્ટ', nav_conv:'કન્વર્ટર', nav_keys:'કી ગાઇડ', nav_win:'વિન્ડોઝ એપ',
+ h1:'ગુજરાતીથી KAP ફોન્ટ કન્વર્ટર',
+ sub:'ગુજરાતી અથવા અંગ્રેજી અક્ષરોમાં લખો. KAP ટેક્સ્ટ કૉપિ કરીને CorelDRAW, PageMaker કે Photoshop માં પેસ્ટ કરો.',
+ tg_roman:'અંગ્રેજી અક્ષરોથી લખો', tg_google:'Google સૂચનો', size:'સાઇઝ', sample:'નમૂનો', clear:'સાફ કરો',
+ left:'ગુજરાતી (Unicode)', right:'KAP આઉટપુટ', copy:'કૉપિ', hint:'Space કે Enter દબાવતાં પહેલું સૂચન લાગશે',
+ ph_src:'અહીં લખો. જેમ કે: kem cho', ph_out:'KAP ટેક્સ્ટ અહીં દેખાશે', chars:'{n} અક્ષરો',
+ foot_out:'KAP127 માં પ્રિવ્યૂ. પેસ્ટ કર્યા પછી કોઈ પણ KAP ફોન્ટ લગાવો.', passed:'બદલાયા નથી: ',
+ t_copied:'કૉપિ થયું. પેસ્ટ કરીને KAP ફોન્ટ પસંદ કરો.', t_empty:'કૉપિ કરવા માટે કંઈ નથી', sug_ft:'↑↓ પસંદ કરો · Space/Enter લગાવો · Esc બંધ',
+ how:'કેવી રીતે વાપરવું',
+ s1t:'લખો', s1:'ગુજરાતીમાં લખો, અથવા <code>gujarati</code> જેવા અંગ્રેજી અક્ષરોમાં લખીને સૂચન પસંદ કરો.',
+ s2t:'કૉપિ', s2:'કૉપિ દબાવો. KAP ટેક્સ્ટ જમણી બાજુ છે.',
+ s3t:'પેસ્ટ કરો અને ફોન્ટ લગાવો', s3:'તમારા ડિઝાઇન સોફ્ટવેરમાં પેસ્ટ કરો અને KAP ફોન્ટ લગાવો. ફોન્ટ વિના ટેક્સ્ટ અંગ્રેજી અક્ષરો જેવું દેખાશે.',
+ more:'પૂરી કી ગાઇડ જુઓ →',
+ faq:'પ્રશ્નો',
+ q1:'આઉટપુટ અંગ્રેજી અક્ષરો જેવું કેમ દેખાય છે?', a1:'KAP જૂની ફોન્ટ પદ્ધતિ છે. ગુજરાતી અક્ષરો અંગ્રેજી કોડ પર હોય છે, એટલે KAP ફોન્ટમાં જ ગુજરાતી દેખાય.',
+ q2:'શું અહીં KAP ફોન્ટ પસંદ કરવો પડે?', a2:'ના. બધા KAP ફોન્ટમાં કોડ સમાન છે. એક કન્વર્ઝન બધા માટે ચાલે.',
+ q3:'શું મારું લખાણ સેવ થાય છે?', a3:'ના. કન્વર્ઝન તમારા બ્રાઉઝરમાં થાય છે. Google સૂચનો ચાલુ હોય તો ફક્ત તમે લખેલો અંગ્રેજી શબ્દ Google ને જાય છે. બંધ કરો તો ઓફલાઇન રહેશે.',
+ q4:'શું CorelDRAW માં સીધું લખી શકાય?', a4:'હા. વિન્ડોઝ એપ વાપરો. તે કોઈ પણ પ્રોગ્રામમાં અંગ્રેજી અક્ષરોને KAP ટેક્સ્ટ બનાવે છે.',
+ cta_t:'CorelDRAW માં સીધું લખો', cta_p:'વિન્ડોઝ એપ તમે લખેલું કોઈ પણ પ્રોગ્રામમાં KAP ટેક્સ્ટ બનાવે છે.', cta_b:'વિન્ડોઝ એપ ડાઉનલોડ કરો',
+ foot:'સ્વતંત્ર ટૂલ. Kap Multimedia સાથે સંકળાયેલું નથી.',
+ k_title:'કી ગાઇડ – KAP કન્વર્ટર', k_h1:'કી ગાઇડ', k_sub:'કયા અંગ્રેજી અક્ષરથી કયો ગુજરાતી અક્ષર મળે છે. આ કન્વર્ટર અને વિન્ડોઝ એપ બંનેમાં ચાલે છે.',
+ k_rules:'મૂળભૂત નિયમો',
+ r1:'અવાજ મુજબ લખો, પછી Space દબાવીને પહેલું સૂચન લગાવો.',
+ r2:'કડક અવાજ માટે મોટા અક્ષરો: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
+ r3:'વચ્ચે સ્વર વગરના બે વ્યંજન જોડાક્ષર બને છે: <code>prem</code> → પ્રેમ.',
+ r4:'વ્યંજન પહેલાં <code>n</code> કે <code>m</code> આવે તો ં (કં) બને છે: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> કે <code>i</code> થી પૂરો થતો શબ્દ ા કે ી (કા, કી) બને છે: <code>gujarati</code> → ગુજરાતી. બીજે ક્યાંય <code>aa</code>, <code>ee</code>, <code>oo</code> જાતે લખો.',
+ r6:'પહેલું સૂચન ખોટું હોય તો ↓ દબાવીને બીજા જુઓ.',
+ k_vow:'સ્વર', k_vow_p:'છેલ્લી કૉલમમાં ક પર સ્વરચિહ્ન બતાવ્યું છે.',
+ k_con:'વ્યંજન', k_conj:'જોડાક્ષર', k_conj_p:'સામાન્ય જોડાક્ષરો.', k_sign:'ચિહ્નો અને અંકો',
+ c_type:'લખો', c_let:'અક્ષર', c_with:'ક સાથે', c_ex:'ઉદાહરણ',
+ k_sc:'કીબોર્ડ શૉર્ટકટ', sc_accept:'પહેલું સૂચન લગાવો', sc_move:'સૂચનો વચ્ચે ખસો', sc_close:'સૂચનો બંધ કરો', sc_pick:'સૂચન પસંદ કરો',
+ sc_click:'ક્લિક', sc_keys:'કી', sc_do:'કામ',
+ k_ex:'ઉદાહરણો', n_anu:'અનુસ્વાર (ં)', n_vis:'વિસર્ગ (ઃ)', n_dig:'અંકો 0–9', n_dig_p:'અંકો ગુજરાતી અંકો બને છે. સૂચનમાંથી અંગ્રેજી અંક પણ પસંદ કરી શકો.',
+ n_punct:'વિરામચિહ્નો', n_punct_p:'. , ? ! ( ) - સામાન્ય રીતે ચાલે છે. KAP માં તેના પોતાના ગ્લિફ છે, કન્વર્ટર તે સંભાળે છે.'
+},
+gl: {
+ title:'KAP Converter – Gujarati thi KAP font', nav_conv:'Converter', nav_keys:'Key guide', nav_win:'Windows app',
+ h1:'Gujarati thi KAP font converter',
+ sub:'Gujarati athva English akshar ma lakho. KAP text copy kari ne CorelDRAW, PageMaker ke Photoshop ma paste karo.',
+ tg_roman:'English akshar thi lakho', tg_google:'Google suggestions', size:'Size', sample:'Sample', clear:'Clear karo',
+ left:'Gujarati (Unicode)', right:'KAP output', copy:'Copy karo', hint:'Space ke Enter dabavo to pehlu suggestion lagshe',
+ ph_src:'Ahi lakho. Jem ke: kem cho', ph_out:'KAP text ahi dekhashe', chars:'{n} akshar',
+ foot_out:'KAP127 ma preview. Paste karya pachi koi pan KAP font lagavo.', passed:'Badlaya nathi: ',
+ t_copied:'Copy thayu. Paste kari ne KAP font select karo.', t_empty:'Copy karva mate kai nathi', sug_ft:'↑↓ pasand karo · Space/Enter lagavo · Esc band',
+ how:'Kevi rite vaparvu',
+ s1t:'Lakho', s1:'Gujarati ma lakho, athva <code>gujarati</code> jeva English akshar ma lakhi ne suggestion pasand karo.',
+ s2t:'Copy', s2:'Copy dabavo. KAP text jamni baju chhe.',
+ s3t:'Paste karo ane font lagavo', s3:'Tamara design software ma paste karo ane KAP font lagavo. Font vina text English akshar jevu dekhashe.',
+ more:'Puri key guide juo →',
+ faq:'Prashno',
+ q1:'Output English akshar jevu kem dekhay chhe?', a1:'KAP juni font paddhati chhe. Gujarati akshar English code par hoy chhe, etle KAP font ma j Gujarati dekhay.',
+ q2:'Shu ahi KAP font pasand karvo pade?', a2:'Na. Badha KAP font ma code sarkha chhe. Ek conversion badha mate chale.',
+ q3:'Shu maru lakhan save thay chhe?', a3:'Na. Conversion tamara browser ma thay chhe. Google suggestions chalu hoy to fakt tame lakhelo English shabd Google ne jay chhe. Band karo to offline raheshe.',
+ q4:'Shu CorelDRAW ma sidhu lakhi shakay?', a4:'Ha. Windows app vaparo. Te koi pan program ma English akshar ne KAP text banave chhe.',
+ cta_t:'CorelDRAW ma sidhu lakho', cta_p:'Windows app tame lakhelu koi pan program ma KAP text banave chhe.', cta_b:'Windows app download karo',
+ foot:'Swatantra tool. Kap Multimedia sathe sankalayelu nathi.',
+ k_title:'Key guide – KAP Converter', k_h1:'Key guide', k_sub:'Kya English akshar thi kayo Gujarati akshar made chhe. Aa converter ane Windows app banne ma chale chhe.',
+ k_rules:'Mulbhut niyamo',
+ r1:'Avaj mujab lakho, pachi Space dabavi ne pehlu suggestion lagavo.',
+ r2:'Kadak avaj mate moda akshar: <code>T</code> <code>Th</code> <code>D</code> <code>Dh</code> <code>N</code> <code>L</code>.',
+ r3:'Vachche swar vagar na be vyanjan jodakshar bane chhe: <code>prem</code> → પ્રેમ.',
+ r4:'Vyanjan pehla <code>n</code> ke <code>m</code> aave to ં (કં) bane chhe: <code>hindi</code> → હિંદી.',
+ r5:'<code>a</code> ke <code>i</code> thi puro thato shabd ા ke ી (કા, કી) bane chhe: <code>gujarati</code> → ગુજરાતી. Biji jagya e <code>aa</code>, <code>ee</code>, <code>oo</code> jate lakho.',
+ r6:'Pehlu suggestion khotu hoy to ↓ dabavi ne biji juo.',
+ k_vow:'Swar', k_vow_p:'Chhelli column ma ક par swar chihna batavyu chhe.',
+ k_con:'Vyanjan', k_conj:'Jodakshar', k_conj_p:'Samanya jodakshar.', k_sign:'Chihno ane anko',
+ c_type:'Lakho', c_let:'Akshar', c_with:'ક sathe', c_ex:'Udaharan',
+ k_sc:'Keyboard shortcut', sc_accept:'Pehlu suggestion lagavo', sc_move:'Suggestions vachche khaso', sc_close:'Suggestions band karo', sc_pick:'Suggestion pasand karo',
+ sc_click:'Click', sc_keys:'Key', sc_do:'Kam',
+ k_ex:'Udaharano', n_anu:'Anuswar (ં)', n_vis:'Visarg (ઃ)', n_dig:'Anko 0–9', n_dig_p:'Anko Gujarati anko bane chhe. Suggestion ma thi English ank pan pasand kari shako.',
+ n_punct:'Viramchihno', n_punct_p:'. , ? ! ( ) - samanya rite chale chhe. KAP ma teno potano glyph chhe, converter te sambhale chhe.'
+}};
+let LANG = 'en';
+try { const s = localStorage.getItem('kap_lang'); if (I18N[s]) LANG = s; } catch (e) {}
+const qs = new URLSearchParams(location.search).get('lang'); if (I18N[qs]) LANG = qs;
+function t(k, v) { let s = (I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.en[k]) || k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; }
+function applyLang() {
+  document.documentElement.lang = LANG === 'gu' ? 'gu' : 'en';
+  document.title = t(document.body.dataset.title || 'title');
+  document.querySelectorAll('[data-i]').forEach(e => e.innerHTML = t(e.dataset.i));
+  document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  if (window.onLang) window.onLang();
+}
+function setLang(l) { LANG = l; try { localStorage.setItem('kap_lang', l); } catch (e) {} applyLang(); }
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+// Roman (phonetic / Hinglish-style) -> Gujarati Unicode transliteration.
+(function (root) {
+  const C = { 'k':'ક','kh':'ખ','g':'ગ','gh':'ઘ','ch':'ચ','chh':'છ','j':'જ','jh':'ઝ','T':'ટ','Th':'ઠ','D':'ડ','Dh':'ઢ','N':'ણ',
+    't':'ત','th':'થ','d':'દ','dh':'ધ','n':'ન','p':'પ','f':'ફ','ph':'ફ','b':'બ','bh':'ભ','m':'મ','y':'ય','r':'ર','l':'લ','L':'ળ',
+    'v':'વ','w':'વ','s':'સ','sh':'શ','shh':'ષ','h':'હ','z':'ઝ','q':'ક','c':'ક','x':'ક્ષ','gn':'જ્ઞ','ksh':'ક્ષ','gy':'જ્ઞ','tr':'ત્ર','shr':'શ્ર' };
+  const V = { 'a':['અ',''],'aa':['આ','ા'],'A':['આ','ા'],'i':['ઇ','િ'],'ee':['ઈ','ી'],'ii':['ઈ','ી'],'I':['ઈ','ી'],'u':['ઉ','ુ'],'oo':['ઊ','ૂ'],'uu':['ઊ','ૂ'],'U':['ઊ','ૂ'],
+    'e':['એ','ે'],'ai':['ઐ','ૈ'],'o':['ઓ','ો'],'au':['ઔ','ૌ'],'ou':['ઔ','ૌ'],'ri':['ઋ','ૃ'],'ae':['ઍ','ૅ'],'ao':['ઑ','ૉ'] };
+  const DIG = { '0':'૦','1':'૧','2':'૨','3':'૩','4':'૪','5':'૫','6':'૬','7':'૭','8':'૮','9':'૯' };
+  const VIR = '\u0ACD';
+  const cKeys = Object.keys(C).sort((a, b) => b.length - a.length);
+  const vKeys = Object.keys(V).sort((a, b) => b.length - a.length);
+  const isLetter = c => /[A-Za-z]/.test(c);
+  function matchC(s, i) { for (const k of cKeys) if (s.startsWith(k, i)) return k; return null; }
+  function matchV(s, i) { for (const k of vKeys) if (s.startsWith(k, i)) return k; return null; }
+  const VOWELCH = new Set('aeiouAEIOU');
+
+  function word(s) {
+    let out = '', i = 0, prevCons = false; // prevCons: last emitted unit is a bare consonant (awaiting vowel)
+    while (i < s.length) {
+      const ch = s[i];
+      if (DIG[ch] !== undefined) { out += DIG[ch]; i++; prevCons = false; continue; }
+      if (ch === 'M' ) { out += '\u0A82'; i++; prevCons = false; continue; } // explicit anusvara
+      if (ch === 'H') { out += '\u0A83'; i++; prevCons = false; continue; }
+      // consonant
+      const ck = matchC(s, i);
+      // n/m before another consonant -> anusvara
+      if (ck && (ck === 'n' || ck === 'm') && prevCons === false && out && i + 1 < s.length && /[bcdfghjklpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]/.test(s[i + 1]) && !/^(n|m)(y|h)/.test(s.slice(i)) && /[\u0A80-\u0AFF]/.test(out[out.length - 1]) && out[out.length-1] !== VIR) {
+        out += '\u0A82'; i++; prevCons = false; continue;
+      }
+      if (ck) {
+        // conjunct: previous bare consonant gets virama
+        if (prevCons) { const last = out[out.length - 1]; const prevIsR = last === 'ર'; if (prevIsR && /^(n|v|w|l|r|h)/.test(s.slice(i))) { /* no conjunct: karna, karva */ } else out += VIR; }
+        out += C[ck]; i += ck.length; prevCons = true; continue;
+      }
+      const vk = matchV(s, i);
+      if (vk) {
+        if (prevCons) { out += V[vk][1]; } else { out += V[vk][0]; }
+        i += vk.length; prevCons = false; continue;
+      }
+      out += ch; i++; prevCons = false;
+    }
+    return out;
+  }
+  const CG = '(?:chh|shh|kh|gh|ch|jh|th|dh|ph|bh|sh|Th|Dh|[bcdfgjklmnpqrstvwxyzDLNT])';
+  // heuristic long vowels: final a/i after consonant -> aa/ee ; penultimate 'a' before single consonant + final vowel -> aa
+  function normalize(w, opts) {
+    opts = opts || {};
+    let x = w;
+    if (opts.final !== false) {
+      if (/[^aeiouAEIOU]a$/.test(x)) x += 'a';
+      else if (/[^aeiouAEIOU]i$/.test(x)) x = x.slice(0, -1) + 'ee';
+    }
+    if (opts.penult !== false) {
+      x = x.replace(new RegExp('([^aeiouAEIOU])a(' + CG + ')(aa|ee|[iu])$'), (m, c, g, v) => c + 'aa' + g + v);
+    }
+    return x;
+  }
+  function suggest(w) {
+    const set = [];
+    const add = t => { if (t && !set.includes(t)) set.push(t); };
+    add(word(normalize(w)));
+    add(word(normalize(w, { penult: false })));
+    add(word(normalize(w, { penult: false, final: false })));
+    // toggle each single internal 'a' to long
+    const idx = []; for (let i = 0; i < w.length; i++) if (w[i] === 'a' && w[i - 1] !== 'a' && w[i + 1] !== 'a' && i < w.length - 1) idx.push(i);
+    idx.slice(0, 3).forEach(i => add(word(normalize(w.slice(0, i) + 'aa' + w.slice(i + 1), { penult: false }))));
+    add(word(w));
+    if (/ch(?!h)/.test(w)) { const w2 = w.replace(/ch(?!h)/g, 'chh'); add(word(normalize(w2))); }
+    if (/sh(?!h)/.test(w)) { const w3 = w.replace(/sh(?!h)/g, 'shh'); add(word(normalize(w3))); }
+    return set.slice(0, 6);
+  }
+  function candidates(w) { return suggest(w); }
+  const api = { word, candidates, suggest };
+  if (typeof module !== 'undefined') module.exports = api; else root.TRANSLIT = api;
+})(typeof module !== 'undefined' ? module.exports : this);
+
+const $=id=>document.getElementById(id), W=TRANSLIT.word;
+const gu=s=>'<span class="gu">'+s+'</span>';
+// vowels
+const VW=[['a','a'],['aa','aa / A'],['i','i'],['ee','ee / ii / I'],['u','u'],['oo','oo / uu / U'],['e','e'],['ai','ai'],['o','o'],['au','au / ou'],['ae','ae'],['ao','ao']];
+const VEX={a:'kam',aa:'kaam',i:'kiran',ee:'kiirtan',u:'kul',oo:'sooraj',e:'kem',ai:'kaip',o:'kon',au:'kaun',ae:'baeNk',ao:'kaoT'};
+let rows='';
+for(const [k,label] of VW){
+  const ind=k==='a'?'અ':W(k), wk=k==='a'?'ક':W('k'+k), ex=VEX[k];
+  rows+=`<tr><td class="k">${label}</td><td>${gu(ind)}</td><td>${gu(wk)}</td><td>${gu(W(ex))} <span style="color:var(--muted);font-size:12px">${ex}</span></td></tr>`;
+}
+document.querySelector('#vow tbody').innerHTML=rows;
+// consonants
+const CONS=[['k','ક'],['kh','ખ'],['g','ગ'],['gh','ઘ'],['','ઙ'],['ch / c','ચ'],['chh','છ'],['j','જ'],['jh / z','ઝ'],['','ઞ'],['T','ટ'],['Th','ઠ'],['D','ડ'],['Dh','ઢ'],['N','ણ'],['t','ત'],['th','થ'],['d','દ'],['dh','ધ'],['n','ન'],['p','પ'],['f / ph','ફ'],['b','બ'],['bh','ભ'],['m','મ'],['y','ય'],['r','ર'],['l','લ'],['L','ળ'],['v / w','વ'],['s','સ'],['sh','શ'],['shh','ષ'],['h','હ']];
+let ch='';
+for(const [k,g] of CONS){ if(!k) continue; const first=k.split(' / ')[0]; const r=W(first+'a'); ch+=`<div class="cell"><b>${k}</b><span>${g}</span></div>`; }
+$('con').innerHTML=ch;
+// conjuncts
+const CJ=['ksh','x','gn','gy','tr','shr','pr','kr','gr','dr','br','st','sth','sht','shhT','shhTh','ty','ny','dy','vy','ky','tv','dv','shv','sv','tt','nn','kk','dd','jj','ddh','tm','dm','hm','hy','lk','rk','rt'];
+let cj='';
+for(const k of CJ){ const r=W(k+'a'); cj+=`<div class="cell"><b>${k}</b><span>${r}</span></div>`; }
+$('conj').innerHTML=cj;
+// signs
+$('signs').innerHTML=`<tr><td class="k">M</td><td>${gu('કં')}</td></tr><tr><td class="k">H</td><td>${gu('કઃ')}</td></tr><tr><td class="k">n / m + <i>consonant</i></td><td>${gu(W('hindii'))} <span style="color:var(--muted);font-size:12px">hindii</span></td></tr>`;
+let dg='';for(let d=0;d<10;d++)dg+=`<div class="cell"><b>${d}</b><span>${W(String(d))}</span></div>`;
+$('dig').innerHTML=dg;
+// examples
+const EX=['gujaraatii','kem chho','prem','vidyaarthii','kaaryaalay','kshamaa','gyaan','dhanyavaad','sanskruti','shuddh','bhaarat','paiso','hindii','Dhol','TheeNaa','nirNay','shishu','dvaar'];
+let ex='';for(const e of EX)ex+=`<tr><td class="k">${e}</td><td>${gu(e.split(' ').map(W).join(' '))}</td></tr>`;
+$('ex').querySelector('tbody').innerHTML=ex;
+applyLang();
+</script></body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAP Converter – Gujarati to KAP font</title>
+<meta name="description" content="Convert Gujarati Unicode text to KAP font text. Free, runs in your browser.">
+<style>
+/*FONTS_CSS*/
+/*COMMON_CSS*/
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane{position:relative;display:flex;flex-direction:column}
+.pane label.t{font-size:13px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.pane textarea{width:100%;height:300px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:14px;font:22px/1.7 var(--gu);color:var(--ink);background:#fff;outline:none}
+.pane textarea:focus{border-color:var(--ink)}
+#out::placeholder{font-family:var(--gu)}
+#out{background:var(--soft);font-family:'KAP127'}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px;gap:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;font-size:14px}
+.bar label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.bar input[type=checkbox]{accent-color:var(--ink);width:15px;height:15px}
+.bar input[type=range]{accent-color:var(--ink);width:110px}
+.sp{flex:1}
+#sug{display:none;position:absolute;z-index:10;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(17,24,39,.12);padding:4px;font-family:var(--gu)}
+#sug .rb{font:12px system-ui;color:var(--muted);padding:4px 8px}
+#sug .it{display:flex;justify-content:space-between;gap:20px;padding:5px 8px;border-radius:6px;font-size:20px;cursor:pointer}
+#sug .it.on,#sug .it:hover{background:var(--ink);color:#fff}
+#sug small{font:12px system-ui;opacity:.6;align-self:center}
+#sug .ft{font:11px system-ui;color:var(--muted);padding:6px 8px 3px;border-top:1px solid var(--line);margin-top:4px}
+#warn{color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:14px}
+.steps .n{font:600 13px ui-monospace,Consolas,monospace;color:var(--muted)}
+.steps h3{margin:4px 0 4px;font-size:16px}.steps p{margin:0;color:var(--muted)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';float:right;color:var(--muted)}.faq details[open] summary:after{content:'–'}
+.faq p{margin:8px 0 0;color:var(--muted)}
+.cta{margin-top:56px;border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0 0 4px;font-size:18px}.cta p{margin:0;color:var(--muted)}
+@media(max-width:760px){.tool{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:18px}.pane textarea{height:220px}}
+</style></head>
+<body data-title="title">
+{{HEAD}}
+<main class="wrap">
+ <h1 data-i="h1"></h1>
+ <p class="sub" data-i="sub"></p>
+ <div class="bar">
+  <label><input type="checkbox" id="roman" checked><span data-i="tg_roman"></span></label>
+  <label><input type="checkbox" id="gapi" checked><span data-i="tg_google"></span></label>
+  <label><span data-i="size"></span> <input type="range" id="size" min="18" max="48" value="26"> <span id="sizev" style="color:var(--muted);min-width:42px"></span></label>
+  <span class="sp"></span>
+  <button class="btn" id="sample" data-i="sample"></button>
+  <button class="btn" id="clear" data-i="clear"></button>
+ </div>
+ <div class="tool">
+  <div class="pane"><label class="t"><span data-i="left"></span></label>
+   <textarea id="src" spellcheck="false" data-ph="ph_src"></textarea><div id="sug"></div>
+   <div class="meta"><span id="cnt-src"></span><span data-i="hint"></span></div></div>
+  <div class="pane"><label class="t"><span data-i="right"></span><button class="btn dark" id="copy" data-i="copy"></button></label>
+   <textarea id="out" spellcheck="false" readonly data-ph="ph_out"></textarea>
+   <div class="meta"><span id="cnt-out"></span><span id="warn"></span></div>
+   <div class="meta" style="margin-top:0"><span data-i="foot_out"></span></div></div>
+ </div>
+
+ <h2 class="s" data-i="how"></h2>
+ <div class="steps">
+  <div><span class="n">01</span><h3 data-i="s1t"></h3><p data-i="s1"></p></div>
+  <div><span class="n">02</span><h3 data-i="s2t"></h3><p data-i="s2"></p></div>
+  <div><span class="n">03</span><h3 data-i="s3t"></h3><p data-i="s3"></p></div>
+ </div>
+ <p style="margin-top:20px"><a href="keys.html" data-i="more"></a></p>
+
+ <h2 class="s" data-i="faq"></h2>
+ <div class="faq">
+  <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+  <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+  <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+  <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+ </div>
+
+ <section class="cta" id="app">
+  <div><h2 data-i="cta_t"></h2><p data-i="cta_p"></p></div>
+  <a class="btn dark" href="download/KAP-Typing-Windows.zip" download data-i="cta_b"></a>
+ </section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<div id="toast"></div>
+<script>
+/*I18N_JS*/
+/*DATA_JS*/
+/*ENGINE_JS*/
+/*TRANSLIT_JS*/
+const GEOM=/*GEOMS*/;
+const $=id=>document.getElementById(id);
+const src=$('src'),out=$('out'),sug=$('sug'),roman=$('roman'),gapi=$('gapi'),sz=$('size'),warn=$('warn'),toastEl=$('toast');
+const GU='૦૧૨૩૪૫૬૭૮૯';
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),1800)}
+function run(){
+  out.style.fontSize=sz.value+'px';src.style.fontSize=Math.min(sz.value,30)+'px';$('sizev').textContent=sz.value+' px';
+  const s=src.value;
+  try{
+    out.value=KAPENGINE.convertText(s,GEOM);
+    $('cnt-src').textContent=t('chars',{n:[...s].length});$('cnt-out').textContent=t('chars',{n:[...out.value].length});
+    const bad=new Set();for(const ch of s){if(/[A-Za-z]/.test(ch))bad.add(ch);else if(/[\u0A80-\u0AFF]/.test(ch)&&!/[\u0A81-\u0A83\u0A85-\u0A94\u0A95-\u0AB9\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0\u0AE6-\u0AEF]/.test(ch))bad.add(ch)}
+    warn.textContent=bad.size?t('passed')+[...bad].join(' '):'';
+  }catch(e){warn.textContent='Error: '+e.message}
+}
+function caretXY(ta){
+  const cs=getComputedStyle(ta),m=document.createElement('div');
+  ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','paddingBottom','borderWidth','boxSizing','tabSize'].forEach(p=>m.style[p]=cs[p]);
+  m.style.position='absolute';m.style.visibility='hidden';m.style.whiteSpace='pre-wrap';m.style.wordWrap='break-word';m.style.width=ta.clientWidth+'px';m.style.top='0';m.style.left='0';
+  m.textContent=ta.value.slice(0,ta.selectionStart);const s=document.createElement('span');s.textContent='|';m.appendChild(s);
+  ta.parentNode.appendChild(m);const r={x:s.offsetLeft,y:s.offsetTop-ta.scrollTop+(parseFloat(cs.lineHeight)||30)+22};m.remove();return r;
+}
+let cands=[],selIdx=0,curWord='',reqId=0;
+function closeSug(){sug.style.display='none';cands=[];curWord=''}
+function renderSug(){
+  if(!cands.length)return closeSug();
+  sug.innerHTML='';
+  const rb=document.createElement('div');rb.className='rb';rb.textContent=curWord;sug.appendChild(rb);
+  cands.forEach((c,i)=>{const d=document.createElement('div');d.className='it'+(i===selIdx?' on':'');const a=document.createElement('span');a.textContent=c;const b=document.createElement('small');b.textContent=i<9?String(i+1):'';d.append(a,b);d.onmousedown=ev=>{ev.preventDefault();commit(i)};sug.appendChild(d)});
+  const f=document.createElement('div');f.className='ft';f.textContent=t('sug_ft');sug.appendChild(f);
+  sug.style.display='block';
+  const p=caretXY(src);const maxX=src.clientWidth-sug.offsetWidth-8;
+  sug.style.left=Math.max(8,Math.min(p.x,maxX))+'px';
+  let y=p.y+4;if(y+sug.offsetHeight>src.clientHeight+22)y=Math.max(4,p.y-sug.offsetHeight-34);sug.style.top=y+'px';
+}
+function wordAtCaret(){const p=src.selectionStart;const m=/[A-Za-z]+$|[0-9]+$/.exec(src.value.slice(0,p));return m?m[0]:''}
+function commit(i,extra){
+  const w=curWord,p=src.selectionStart,c=cands[i]||cands[0];if(!w||!c)return closeSug();
+  const before=src.value.slice(0,p-w.length),after=src.value.slice(p);
+  src.value=before+c+(extra||'')+after;const np=(before+c+(extra||'')).length;src.setSelectionRange(np,np);closeSug();run();src.focus();
+}
+async function refreshSug(){
+  if(!roman.checked){closeSug();return}
+  const w=wordAtCaret();if(!w){closeSug();return}
+  curWord=w;const id=++reqId;
+  if(/^[0-9]+$/.test(w)){cands=[w,w.replace(/[0-9]/g,d=>GU[+d])];selIdx=0;renderSug();return}
+  cands=TRANSLIT.suggest(w);selIdx=0;renderSug();
+  if(gapi.checked){
+    try{
+      const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);
+      const r=await fetch('https://inputtools.google.com/request?text='+encodeURIComponent(w)+'&itc=gu-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=kapconv',{signal:ctl.signal});
+      const j=await r.json();
+      if(id!==reqId||j[0]!=='SUCCESS')return;
+      const g=(j[1][0][1]||[]).slice(0,5);
+      cands=[...g,...cands.filter(x=>!g.includes(x))].slice(0,7);selIdx=0;renderSug();
+    }catch(e){}
+  }
+}
+src.addEventListener('input',()=>{run();refreshSug()});
+src.addEventListener('click',closeSug);src.addEventListener('blur',()=>setTimeout(closeSug,150));
+roman.addEventListener('change',closeSug);
+src.addEventListener('keydown',ev=>{
+  if(sug.style.display!=='block')return;
+  if(/^[0-9]$/.test(ev.key)&&/[A-Za-z]/.test(curWord)){commit(selIdx,'');return}
+  if(ev.key==='ArrowDown'){selIdx=(selIdx+1)%cands.length;renderSug();ev.preventDefault()}
+  else if(ev.key==='ArrowUp'){selIdx=(selIdx-1+cands.length)%cands.length;renderSug();ev.preventDefault()}
+  else if(ev.key==='Escape'){closeSug();ev.preventDefault()}
+  else if(ev.key==='Tab'||ev.key==='Enter'){commit(selIdx,ev.key==='Enter'?'\n':'');ev.preventDefault()}
+  else if(ev.key===' '){commit(selIdx,' ');ev.preventDefault()}
+  else if(/^[.,!?;:]$/.test(ev.key)){commit(selIdx,ev.key);ev.preventDefault()}
+});
+$('copy').onclick=async()=>{
+  if(!out.value){toast(t('t_empty'));return}
+  try{await navigator.clipboard.writeText(out.value)}catch(e){out.select();document.execCommand('copy')}
+  toast(t('t_copied'));
+};
+$('clear').onclick=()=>{src.value='';closeSug();run();src.focus()};
+$('sample').onclick=()=>{src.value='ગુજરાતી ભાષા ખૂબ સુંદર છે.\nવિદ્યાર્થી, સંસ્કૃતિ, કાર્યાલય, શ્રેષ્ઠ, ક્ષમા, જ્ઞાન, પ્રેમ.\nતા. ૦૧-૦૧-૨૦૨૬';run()};
+sz.addEventListener('input',run);
+window.onLang=()=>{run();closeSug()};
+applyLang();
+</script></body></html>

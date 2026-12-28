@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key guide – KAP Converter</title>
+<style>
+/*COMMON_CSS*/
+.gu{font-family:var(--gu);font-size:22px;line-height:1.3}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--ink)}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.k{font:14px ui-monospace,Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 28px}
+.cell{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 2px}
+.cell b{font:500 14px ui-monospace,Consolas,monospace}
+.cell span{font-family:var(--gu);font-size:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ol.rules{padding-left:20px;margin:0}ol.rules li{margin:8px 0}
+.num{align-self:start}.num td:first-child{width:40%}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style></head>
+<body data-title="k_title">
+{{HEAD}}
+<main class="wrap">
+ <h1 data-i="k_h1"></h1>
+ <p class="sub" data-i="k_sub"></p>
+
+ <h2 class="s" data-i="k_rules"></h2>
+ <ol class="rules"><li data-i="r1"></li><li data-i="r2"></li><li data-i="r3"></li><li data-i="r4"></li><li data-i="r5"></li><li data-i="r6"></li></ol>
+
+ <h2 class="s" data-i="k_vow"></h2><p class="lead" data-i="k_vow_p"></p>
+ <table id="vow"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th><th data-i="c_with"></th><th data-i="c_ex"></th></tr></thead><tbody></tbody></table>
+
+ <h2 class="s" data-i="k_con"></h2>
+ <div class="grid" id="con"></div>
+
+ <h2 class="s" data-i="k_conj"></h2><p class="lead" data-i="k_conj_p"></p>
+ <div class="grid" id="conj"></div>
+
+ <h2 class="s" data-i="k_sign"></h2>
+ <div class="two">
+  <table class="num"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody id="signs"></tbody></table>
+  <div><div class="grid" id="dig" style="grid-template-columns:repeat(2,1fr)"></div>
+   <p class="lead" style="margin-top:12px" data-i="n_dig_p"></p>
+   <p class="lead" data-i="n_punct_p"></p></div>
+ </div>
+
+ <h2 class="s" data-i="k_ex"></h2>
+ <table id="ex"><thead><tr><th data-i="c_type"></th><th data-i="c_let"></th></tr></thead><tbody></tbody></table>
+
+ <h2 class="s" data-i="k_sc"></h2>
+ <table><thead><tr><th data-i="sc_keys"></th><th data-i="sc_do"></th></tr></thead><tbody>
+  <tr><td class="k">Space / Enter / Tab</td><td data-i="sc_accept"></td></tr>
+  <tr><td class="k">↑ ↓</td><td data-i="sc_move"></td></tr>
+  <tr><td class="k">1 – 9</td><td data-i="sc_pick"></td></tr>
+  <tr><td class="k">Esc</td><td data-i="sc_close"></td></tr>
+ </tbody></table>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<script>
+/*I18N_JS*/
+/*TRANSLIT_JS*/
+const $=id=>document.getElementById(id), W=TRANSLIT.word;
+const gu=s=>'<span class="gu">'+s+'</span>';
+// vowels
+const VW=[['a','a'],['aa','aa / A'],['i','i'],['ee','ee / ii / I'],['u','u'],['oo','oo / uu / U'],['e','e'],['ai','ai'],['o','o'],['au','au / ou'],['ae','ae'],['ao','ao']];
+const VEX={a:'kam',aa:'kaam',i:'kiran',ee:'kiirtan',u:'kul',oo:'sooraj',e:'kem',ai:'kaip',o:'kon',au:'kaun',ae:'baeNk',ao:'kaoT'};
+let rows='';
+for(const [k,label] of VW){
+  const ind=k==='a'?'અ':W(k), wk=k==='a'?'ક':W('k'+k), ex=VEX[k];
+  rows+=`<tr><td class="k">${label}</td><td>${gu(ind)}</td><td>${gu(wk)}</td><td>${gu(W(ex))} <span style="color:var(--muted);font-size:12px">${ex}</span></td></tr>`;
+}
+document.querySelector('#vow tbody').innerHTML=rows;
+// consonants
+const CONS=[['k','ક'],['kh','ખ'],['g','ગ'],['gh','ઘ'],['','ઙ'],['ch / c','ચ'],['chh','છ'],['j','જ'],['jh / z','ઝ'],['','ઞ'],['T','ટ'],['Th','ઠ'],['D','ડ'],['Dh','ઢ'],['N','ણ'],['t','ત'],['th','થ'],['d','દ'],['dh','ધ'],['n','ન'],['p','પ'],['f / ph','ફ'],['b','બ'],['bh','ભ'],['m','મ'],['y','ય'],['r','ર'],['l','લ'],['L','ળ'],['v / w','વ'],['s','સ'],['sh','શ'],['shh','ષ'],['h','હ']];
+let ch='';
+for(const [k,g] of CONS){ if(!k) continue; const first=k.split(' / ')[0]; const r=W(first+'a'); ch+=`<div class="cell"><b>${k}</b><span>${g}</span></div>`; }
+$('con').innerHTML=ch;
+// conjuncts
+const CJ=['ksh','x','gn','gy','tr','shr','pr','kr','gr','dr','br','st','sth','sht','shhT','shhTh','ty','ny','dy','vy','ky','tv','dv','shv','sv','tt','nn','kk','dd','jj','ddh','tm','dm','hm','hy','lk','rk','rt'];
+let cj='';
+for(const k of CJ){ const r=W(k+'a'); cj+=`<div class="cell"><b>${k}</b><span>${r}</span></div>`; }
+$('conj').innerHTML=cj;
+// signs
+$('signs').innerHTML=`<tr><td class="k">M</td><td>${gu('કં')}</td></tr><tr><td class="k">H</td><td>${gu('કઃ')}</td></tr><tr><td class="k">n / m + <i>consonant</i></td><td>${gu(W('hindii'))} <span style="color:var(--muted);font-size:12px">hindii</span></td></tr>`;
+let dg='';for(let d=0;d<10;d++)dg+=`<div class="cell"><b>${d}</b><span>${W(String(d))}</span></div>`;
+$('dig').innerHTML=dg;
+// examples
+const EX=['gujaraatii','kem chho','prem','vidyaarthii','kaaryaalay','kshamaa','gyaan','dhanyavaad','sanskruti','shuddh','bhaarat','paiso','hindii','Dhol','TheeNaa','nirNay','shishu','dvaar'];
+let ex='';for(const e of EX)ex+=`<tr><td class="k">${e}</td><td>${gu(e.split(' ').map(W).join(' '))}</td></tr>`;
+$('ex').querySelector('tbody').innerHTML=ex;
+applyLang();
+</script></body></html>
