@@ -2,7 +2,7 @@
 get KAP-encoded text typed into the focused program.
 
 Run:  python app.py            (pip install -r requirements.txt first)
-Toggle on/off: Ctrl+Alt+K   |   Choose the same KAP font inside CorelDRAW that is selected here.
+Toggle on/off: Ctrl+Alt+K   |   Pick any KAP font inside CorelDRAW (all KAP fonts share one encoding).
 """
 import argparse
 import ctypes
@@ -61,7 +61,6 @@ def caps_on():
 # ---------------------------------------------------------------- UI
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--font", default="kap127")
     ap.add_argument("--no-google", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
@@ -79,15 +78,14 @@ def main():
     root = tk.Tk()
     root.title("KAP Typing")
     root.attributes("-topmost", True)
-    root.geometry("300x150+40+40")
+    root.geometry("300x120+40+40")
     root.resizable(False, False)
 
-    ctl = Controller(keyboard, pyperclip, font=args.font, use_google=not args.no_google, caps_state=caps_on,
+    ctl = Controller(keyboard, pyperclip, use_google=not args.no_google, caps_state=caps_on,
                      on_change=lambda: None)
     status = tk.StringVar()
     on_var = tk.BooleanVar(value=True)
     ggl_var = tk.BooleanVar(value=not args.no_google)
-    font_var = tk.StringVar(value=args.font)
 
     def refresh_status():
         status.set(("ON  - type Roman letters (Ctrl+Alt+K = off)" if ctl.session.enabled else "OFF (Ctrl+Alt+K = on)"))
@@ -99,12 +97,7 @@ def main():
                     command=lambda: (ctl.toggle() if on_var.get() != ctl.session.enabled else None, refresh_status())).pack()
     ttk.Checkbutton(root, text="Google suggestions", variable=ggl_var,
                     command=lambda: setattr(ctl, "use_google", ggl_var.get())).pack()
-    row = ttk.Frame(root); row.pack(pady=4)
-    ttk.Label(row, text="KAP font:").pack(side="left")
-    cb = ttk.Combobox(row, textvariable=font_var, values=[f.upper() for f in engine.available_fonts()], width=9, state="readonly")
-    cb.pack(side="left", padx=4)
-    cb.bind("<<ComboboxSelected>>", lambda e: setattr(ctl.session, "font", font_var.get().lower()))
-    ttk.Label(root, text="CorelDRAW me wahi KAP font select karo", foreground="#555").pack()
+    ttk.Label(root, text="CorelDRAW me koi bhi KAP font chuno (sab me encoding same)", foreground="#555").pack()
 
     # ---- suggestion popup (never takes focus)
     pop = tk.Toplevel(root)

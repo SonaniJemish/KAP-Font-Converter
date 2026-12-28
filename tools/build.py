@@ -1,5 +1,5 @@
 import base64, json, re, glob
-fonts=sorted(glob.glob("fonts/*.ttf"))
+fonts=["fonts/kap127.ttf"]
 names=[f.split("/")[-1][:-4].upper() for f in fonts]
 css="";geoms={}
 for f,n in zip(fonts,names):
@@ -28,11 +28,11 @@ button{{padding:7px 14px;font-size:13px;border:0;border-radius:6px;background:#1
 .note{{padding:0 24px 24px;font-size:12px;color:#555;line-height:1.5}}
 </style></head><body>
 <header><h1>Gujarati Unicode → KAP font converter</h1><p>Ek taraf Gujarati (Unicode) type karo, dusri taraf KAP encoding me text milega. Copy karke Word/CorelDRAW/PageMaker me paste karo aur wahan KAP font select karo.</p></header>
-<div class="bar"><label>KAP font: <select id="font"></select></label><label>Size: <input id="size" type="number" value="26" min="10" max="80" style="width:64px"> px</label>
+<div class="bar"><label>Size: <input id="size" type="number" value="26" min="10" max="80" style="width:64px"> px</label>
 <label><input type="checkbox" id="roman" checked> Roman typing suggestions (kem cho → કેમ છો)</label><label><input type="checkbox" id="gapi" checked> Google suggestions</label>
 <button id="copy">Copy KAP text</button><button class="sec" id="clear">Clear</button><button class="sec" id="sample">Sample</button></div>
 <div class="wrap"><div class="box"><h2>Gujarati (Unicode)</h2><div style="position:relative"><div id="sug"></div><textarea id="src" placeholder="અહીં ગુજરાતીમાં લખો..." spellcheck="false"></textarea></div></div>
-<div class="box"><h2>KAP output (preview in selected font)</h2><textarea id="out" readonly spellcheck="false"></textarea></div></div>
+<div class="box"><h2>KAP output (preview in KAP127)</h2><textarea id="out" readonly spellcheck="false"></textarea></div></div>
 <div id="warn"></div>
 <div class="note">Note: output me jo characters dikhte hain wo KAP ke legacy codes hain (Latin/Windows-1252 jaise). Unhe sirf KAP font me hi sahi Gujarati dikhega. Kuchh rare conjuncts (jaise ક્ત) abhi half-form + virama chinh se banaye jate hain, jo dikhne me sahi rehte hain.</div>
 <script>
@@ -40,8 +40,8 @@ button{{padding:7px 14px;font-size:13px;border:0;border-radius:6px;background:#1
 {eng}
 {tr}
 const GEOMS={json.dumps(geoms,separators=(',',':'))};
-const sel=document.getElementById('font'),src=document.getElementById('src'),out=document.getElementById('out'),sz=document.getElementById('size'),warn=document.getElementById('warn');
-Object.keys(GEOMS).forEach(n=>{{const o=document.createElement('option');o.value=n;o.textContent=n;if(n==='KAP127')o.selected=true;sel.appendChild(o);}});
+const sel={{value:'KAP127'}},src=document.getElementById('src'),out=document.getElementById('out'),sz=document.getElementById('size'),warn=document.getElementById('warn');
+
 function run(){{
   out.style.fontFamily="'"+sel.value+"'";out.style.fontSize=sz.value+'px';
   try{{
@@ -50,7 +50,7 @@ function run(){{
     warn.textContent=bad.size?'Dhyan: ye characters direct pass hue hain (KAP me alag dikhenge): '+[...bad].join(' '):'';
   }}catch(e){{warn.textContent='Error: '+e.message}}
 }}
-[src,sel,sz].forEach(e=>e.addEventListener('input',run));
+[src,sz].forEach(e=>e.addEventListener('input',run));
 document.getElementById('copy').onclick=async()=>{{try{{await navigator.clipboard.writeText(out.value)}}catch(e){{out.select();document.execCommand('copy')}};const b=document.getElementById('copy');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy KAP text',1200)}};
 document.getElementById('clear').onclick=()=>{{src.value='';run()}};
 document.getElementById('sample').onclick=()=>{{src.value='ગુજરાતી ભાષા ખૂબ સુંદર છે.\\nવિદ્યાર્થી, સંસ્કૃતિ, કાર્યાલય, શ્રેષ્ઠ, ક્ષમા, જ્ઞાન, પ્રેમ.\\n૧૨૩૪૫૬૭૮૯૦';run()}};
