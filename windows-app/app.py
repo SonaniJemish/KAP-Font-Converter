@@ -2,11 +2,14 @@
 get KAP-encoded text typed into the focused program.
 
 Run:  python app.py            (pip install -r requirements.txt first)
-Toggle on/off: Ctrl+Alt+K   |   Pick any KAP font inside CorelDRAW (all KAP fonts share one encoding).
+Toggle on/off: Ctrl+Alt+K (changeable in the window)  |   Pick any KAP font inside CorelDRAW (all KAP fonts share one encoding).
 """
 import argparse
 import ctypes
+import json
+import os
 import sys
+import threading
 from ctypes import wintypes
 
 from kapime import engine
@@ -17,6 +20,33 @@ def selftest():
         print(w, "->", repr(engine.convert(w)))
     from kapime import translit
     print("kem cho ->", translit.suggest("kem"), translit.suggest("cho"))
+
+
+CONFIG = os.path.join(os.path.expanduser("~"), ".kapime.json")
+DEFAULT_HOTKEY = "ctrl+alt+k"
+
+
+def load_hotkey():
+    try:
+        with open(CONFIG, encoding="utf-8") as f:
+            return json.load(f).get("hotkey") or DEFAULT_HOTKEY
+    except Exception:
+        return DEFAULT_HOTKEY
+
+
+def save_hotkey(hk):
+    try:
+        with open(CONFIG, "w", encoding="utf-8") as f:
+            json.dump({"hotkey": hk}, f)
+    except Exception:
+        pass
+
+
+def valid_hotkey(hk):
+    """Needs at least one modifier + one normal key (a bare letter would block typing)."""
+    parts = [p.strip() for p in hk.lower().split("+") if p.strip()]
+    mods = {"ctrl", "alt", "shift", "windows", "win"}
+    return len(parts) >= 2 and any(p in mods for p in parts[:-1]) and parts[-1] not in mods
 
 
 # ---------------------------------------------------------------- Windows helpers
@@ -62,7 +92,7 @@ def caps_on():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-google", action="store_true")
-    ap.add_argument("--hotkey", default="ctrl+alt+k", help="on/off hotkey, e.g. ctrl+alt+j or f8")
+    ap.add_argument("--hotkey", default=None, help="on/off shortcut, e.g. ctrl+alt+space")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
     if args.selftest:
@@ -79,7 +109,7 @@ def main():
     root = tk.Tk()
     root.title("KAP Typing")
     root.attributes("-topmost", True)
-    root.geometry("300x120+40+40")
+    root.geometry("320x190+40+40")
     root.resizable(False, False)
 
     ctl = Controller(keyboard, pyperclip, use_google=not args.no_google, caps_state=caps_on,
@@ -89,8 +119,9 @@ def main():
     ggl_var = tk.BooleanVar(value=not args.no_google)
 
     def refresh_status():
-        status.set(("ON  - type Roman letters (%s = off)" % args.hotkey if ctl.session.enabled else "OFF (%s = on)" % args.hotkey))
+        status.set(("ON  - type Roman letters (%s = off)" % hk_var.get() if ctl.session.enabled else "OFF (%s = on)" % hk_var.get()))
         on_var.set(ctl.session.enabled)
+    hk_var = tk.StringVar(value=(args.hotkey or load_hotkey()).lower())
     refresh_status()
 
     ttk.Label(root, textvariable=status, wraplength=280).pack(pady=(10, 4))
@@ -98,6 +129,43 @@ def main():
                     command=lambda: (ctl.toggle() if on_var.get() != ctl.session.enabled else None, refresh_status())).pack()
     ttk.Checkbutton(root, text="Google suggestions", variable=ggl_var,
                     command=lambda: setattr(ctl, "use_google", ggl_var.get())).pack()
+    hk_row = ttk.Frame(root); hk_row.pack(pady=4)
+    ttk.Label(hk_row, text="On/Off key:").pack(side="left")
+    hk_entry = ttk.Entry(hk_row, textvariable=hk_var, width=16)
+    hk_entry.pack(side="left", padx=4)
+    hk_msg = tk.StringVar()
+    handle = {"h": None}
+
+    def apply_hotkey(*_):
+        hk = hk_var.get().strip().lower()
+        if not valid_hotkey(hk):
+            hk_msg.set("Modifier + key chahiye, jaise ctrl+alt+k"); return
+        try:
+            new = keyboard.add_hotkey(hk, lambda: ctl.toggle())
+        except Exception as e:
+            hk_msg.set("Ye key nahi chali: %s" % e); return
+        if handle["h"] is not None:
+            try:
+                keyboard.remove_hotkey(handle["h"])
+            except Exception:
+                pass
+        handle["h"] = new
+        hk_var.set(hk); save_hotkey(hk); hk_msg.set("Saved: " + hk); refresh_status()
+
+    def record_hotkey():
+        hk_msg.set("Ab nayi shortcut dabao..."); was = ctl.session.enabled
+        ctl.session.enabled = False                 # let keys pass while recording
+        def work():
+            try:
+                combo = keyboard.read_hotkey(suppress=False)
+                root.after(0, lambda: (hk_var.set(combo), apply_hotkey()))
+            finally:
+                ctl.session.enabled = was
+        threading.Thread(target=work, daemon=True).start()
+
+    ttk.Button(hk_row, text="Set", width=4, command=apply_hotkey).pack(side="left")
+    ttk.Button(hk_row, text="Record", width=7, command=record_hotkey).pack(side="left", padx=2)
+    ttk.Label(root, textvariable=hk_msg, foreground="#a33", wraplength=300).pack()
     ttk.Label(root, text="CorelDRAW me koi bhi KAP font chuno (sab me encoding same)", foreground="#555").pack()
 
     # ---- suggestion popup (never takes focus)
@@ -137,7 +205,7 @@ def main():
         refresh_status()
         root.after(40, tick)
 
-    keyboard.add_hotkey(args.hotkey, lambda: ctl.toggle(), suppress=True)
+    apply_hotkey()
     keyboard.hook(lambda e: ctl.on_event(e.event_type, e.name, e.scan_code), suppress=True)
     root.protocol("WM_DELETE_WINDOW", lambda: (keyboard.unhook_all(), root.destroy()))
     tick()

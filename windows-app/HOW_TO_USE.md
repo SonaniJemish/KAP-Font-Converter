@@ -30,6 +30,8 @@ You then only need to set a KAP font on that text.
 5. Press **Space** (or Enter/Tab) – the first suggestion is typed in KAP encoding. If the program shows strange Latin-looking letters, that is normal: they become Gujarati only in a KAP font.
 6. **Up / Down** = choose another suggestion, **Esc** = cancel the word, **Backspace** = edit the word.
 7. **Ctrl+Alt+K** = turn the app on/off (turn it off when you want to type normal English).
+8. **Change that shortcut:** in the app window use the *On/Off key* box – click **Record** and press your new combination (or type e.g. `ctrl+alt+space` and click **Set**). It needs at least one modifier (Ctrl/Alt/Shift/Win) plus a key. The choice is saved in `.kapime.json` in your user folder. You can also start with `python app.py --hotkey ctrl+alt+space`.
+   If CorelDRAW already uses a combination, pick another one (check Tools → Options → Customization → Commands → Shortcut Keys).
 
 ## 5. Typing cheat sheet
 | Type | Result |
@@ -57,7 +59,3 @@ It may not work in: programs running as Administrator (unless this app is too), 
 - **Clipboard:** typing works via paste, so the clipboard is used briefly and then restored.
 - **Antivirus warning:** keyboard-hook scripts are sometimes flagged. The code is open (`kapime/` folder).
 - **Popup in the wrong place:** it follows the text cursor if the program has one, otherwise the mouse pointer.
-
-
-## Changing the on/off hotkey
-If Ctrl+Alt+K clashes with a shortcut in your program, start the app with another key: `python app.py --hotkey ctrl+alt+j` (or edit `run.bat`).

@@ -1,7 +1,5 @@
 # KAP Live Typing (Windows)
 
-(English guide: see HOW_TO_USE.md)
-
 CorelDRAW (ya kisi bhi program) me seedha type karo: Roman letters me `kem cho` likho, popup me Gujarati suggestion aata hai,
 Space dabane par **KAP encoding wala text** us program me type ho jata hai. Program me koi KAP font select hona chahiye.
 
@@ -12,7 +10,7 @@ Space dabane par **KAP encoding wala text** us program me type ho jata hai. Prog
 4. `run.bat` double-click karo (ya `python app.py`). Check ke liye: `python app.py --selftest`.
 
 ## Use
-- Chhota "KAP Typing" window dikhega. **Ctrl+Alt+K** se on/off.
+- Chhota "KAP Typing" window dikhega. **Ctrl+Alt+K** se on/off. Ye shortcut window me "On/Off key" box se badal sakte ho (Record button dabake nayi shortcut dabao, ya `python app.py --hotkey ctrl+alt+space`). Choice yaad rehti hai.
 - CorelDRAW me Text tool se click karo aur apna koi bhi KAP font chuno (sab KAP fonts me encoding same hai, app me font chunna nahi padta).
 - Letters type karo → popup. **Space/Enter/Tab** = pehla suggestion lag jata hai. **Up/Down** = doosra suggestion. **Esc** = cancel. **Backspace** = edit.
 - Digits (0-9) aur punctuation (. , ? ! ( ) -) apne aap KAP glyphs me type hote hain. English letters type karne ho to Ctrl+Alt+K se off kar do.
@@ -25,7 +23,3 @@ Space dabane par **KAP encoding wala text** us program me type ho jata hai. Prog
 - Typing paste (Ctrl+V) ke through hoti hai, isliye clipboard ka text thoda der ke liye badalta hai (turant restore ho jata hai).
 - Google suggestions ke liye internet chahiye; band ho to apna offline engine chalta hai.
 - Antivirus kabhi keyboard hook wale scripts par warning de sakta hai; code open hai, `kapime/` folder me.
-
-
-## Changing the on/off hotkey
-If Ctrl+Alt+K clashes with a shortcut in your program, start the app with another key: `python app.py --hotkey ctrl+alt+j` (or edit `run.bat`).
